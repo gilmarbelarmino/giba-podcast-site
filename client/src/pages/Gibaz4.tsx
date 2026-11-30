@@ -128,6 +128,19 @@ function TikTokSvg({ className }: { className?: string }) {
   );
 }
 
+function NuvemshopSvg({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 37 26"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M23.3462 0H23.3314C23.3314 0 23.3233 0 23.3184 0C19.9256 0.00490751 16.6932 1.33812 14.2804 3.68391C13.0453 3.16044 11.7154 2.88889 10.3413 2.88889C4.76469 2.88889 0.228516 7.42507 0.228516 13C0.228516 18.5749 4.76469 23.1111 10.3396 23.1111C11.6925 23.1111 13.0306 22.8347 14.2689 22.3145C16.6114 24.5932 19.8062 26 23.3249 26C30.4931 26 36.3249 20.1682 36.3249 13C36.3249 5.83176 30.5046 0.0114509 23.3462 0ZM23.3249 23.1111C17.75 23.1111 13.2138 18.5749 13.2138 13H10.3249C10.3249 15.5503 11.0659 17.9288 12.3386 19.9376C11.6908 20.1241 11.0185 20.2222 10.3396 20.2222C6.358 20.2222 3.1174 16.9816 3.1174 13C3.1174 9.01837 6.358 5.77778 10.3396 5.77778C11.9166 5.77778 13.415 6.27671 14.6713 7.22059C16.5084 8.5996 17.5618 10.7066 17.5618 13H20.4507C20.4507 9.97534 19.1404 7.18296 16.8388 5.25595C18.6464 3.73952 20.9382 2.89052 23.3314 2.88889C28.9031 2.89216 33.4344 7.4267 33.4344 13C33.4344 18.5733 28.8982 23.1111 23.3233 23.1111H23.3249Z" />
+    </svg>
+  );
+}
+
 function CatalogProductThumb({ product }: { product: CatalogProduct }) {
   const displayFirstName = product.shortName || getFirstProductName(product.fullName) || "Produto";
 
@@ -771,6 +784,41 @@ export default function Gibaz4() {
                       </span>
                     </a>
                   </div>
+
+                  <a
+                    href="https://www.nuvemshop.com.br/partners/giba-podcast"
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    onClick={() =>
+                      trackGibaz4Event(
+                        "other_clicks",
+                        "Nuvemshop: Faça sua inscrição aqui"
+                      )
+                    }
+                    className="group mt-4 flex items-center justify-between gap-3 rounded-2xl border border-[#2E90FA]/50 bg-gradient-to-r from-[#0050C3]/25 via-[#0a1628]/90 to-[#0050C3]/15 px-3.5 py-3 text-left shadow-[0_10px_28px_-12px_rgba(46,144,250,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2E90FA] hover:from-[#0050C3]/35 hover:shadow-[0_14px_34px_-10px_rgba(46,144,250,0.75)] sm:px-4"
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#0050C3] text-white shadow-[0_8px_20px_-6px_rgba(0,80,195,0.9)] transition-transform duration-300 group-hover:scale-105">
+                        <NuvemshopSvg className="h-5 w-7" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs font-extrabold tracking-wide text-white sm:text-sm">
+                            Nuvemshop
+                          </span>
+                          <span className="rounded-full border border-[#2E90FA]/40 bg-[#2E90FA]/15 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-wider text-[#8cc8ff]">
+                            Parceiro Oficial
+                          </span>
+                        </div>
+                        <span className="mt-0.5 block text-xs font-semibold text-[#8cc8ff] group-hover:text-white sm:text-sm">
+                          Faça sua inscrição aqui
+                        </span>
+                      </div>
+                    </div>
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#2E90FA]/40 bg-[#0050C3]/30 text-[#8cc8ff] transition-all duration-300 group-hover:border-[#2E90FA] group-hover:bg-[#2E90FA] group-hover:text-[#031110]">
+                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  </a>
 
                   <nav
                     aria-label="Menus principais da página"
