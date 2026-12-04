@@ -34,14 +34,14 @@
   },
   {
     "id": "prod-4",
-    "category": "acessorios",
-    "url": "https://www.mercadolivre.com.br/",
-    "fullName": "Garrafa Térmica Esportiva 1L",
-    "shortName": "Garrafa",
-    "price": "R$ 79,90",
-    "image": "",
+    "category": "bikes",
+    "url": "https://s.shopee.com.br/7fbuePQRAB",
+    "fullName": "Bomba De Ar Portátil — Compressor Digital para Bike e Pneus",
+    "shortName": "Bomba De Ar Portátil",
+    "price": "Ver oferta",
+    "image": "/assets/gibaz4/produtos/bomba-ar-portatil.jpg",
     "published": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "prod-5",
