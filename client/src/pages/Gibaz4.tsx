@@ -155,13 +155,18 @@ function CatalogProductThumb({ product }: { product: CatalogProduct }) {
       }
       className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#0b1114] transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_12px_30px_-12px_rgba(46,230,214,0.55)]"
     >
-      <div className="relative aspect-square w-full overflow-hidden bg-[#06090b]">
+      <div
+        className={cn(
+          "relative aspect-square w-full overflow-hidden",
+          product.image ? "bg-white" : "bg-[#06090b]"
+        )}
+      >
         {product.image ? (
           <img
             src={product.image}
             alt={product.fullName || displayFirstName}
             loading="lazy"
-            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="size-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex size-full flex-col items-center justify-center gap-1.5 bg-gradient-to-br from-brand/10 via-[#0b1215] to-[#06090b] p-2 text-center">

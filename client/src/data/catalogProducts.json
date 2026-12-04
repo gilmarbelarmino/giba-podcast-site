@@ -1,14 +1,14 @@
 [
   {
     "id": "prod-1",
-    "category": "naturais",
-    "url": "https://www.mercadolivre.com.br/",
-    "fullName": "Mel Puro Orgânico Natural 500g",
-    "shortName": "Mel",
-    "price": "R$ 39,90",
-    "image": "",
+    "category": "suplementos",
+    "url": "https://s.shopee.com.br/6An6r1YdMd",
+    "fullName": "Creatina Top — Dark Lab Pure Creatine 300g",
+    "shortName": "Creatina Top",
+    "price": "Ver oferta",
+    "image": "/assets/gibaz4/produtos/creatina-top.jpg",
     "published": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "prod-2",
