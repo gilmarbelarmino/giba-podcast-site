@@ -621,7 +621,7 @@ export default function Gibaz4() {
       </header>
 
       <main id="topo">
-        <section className="relative isolate overflow-hidden pb-14 pt-8 sm:py-16 lg:py-20">
+        <section className="relative isolate overflow-hidden pb-5 pt-6 sm:pb-6 sm:pt-10 lg:pb-7 lg:pt-12">
           <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
             <div className="grid-lines absolute inset-0 opacity-55" />
             <div className="animate-glow absolute -top-32 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-brand/20 blur-[140px]" />
@@ -631,7 +631,7 @@ export default function Gibaz4() {
           <div className="container-x">
             <div
               {...spotlight}
-              className="card-surface spotlight mx-auto max-w-4xl rounded-3xl border border-white/12 bg-[#0a0f12]/90 p-6 shadow-[0_30px_90px_-28px_rgba(46,230,214,0.28)] sm:p-8 lg:p-10"
+              className="card-surface spotlight mx-auto max-w-4xl rounded-3xl border border-white/12 bg-[#0a0f12]/90 p-5 shadow-[0_30px_90px_-28px_rgba(46,230,214,0.28)] sm:p-7 lg:p-8"
             >
               <div className="grid items-center gap-6 md:grid-cols-[240px_1fr] lg:grid-cols-[260px_1fr] lg:gap-10">
                 <div className="mx-auto flex w-full flex-row items-center justify-center gap-4 md:flex-col">
@@ -980,7 +980,7 @@ export default function Gibaz4() {
                 </div>
               </div>
 
-              <div className="mt-8 flex justify-center border-t border-white/8 pt-5">
+              <div className="mt-5 flex justify-center border-t border-white/8 pt-4">
                 <a
                   href="#catalogo"
                   onClick={() =>
@@ -996,7 +996,7 @@ export default function Gibaz4() {
           </div>
         </section>
 
-        <section id="catalogo" className="border-t border-white/8 py-12 sm:py-16">
+        <section id="catalogo" className="border-t border-white/8 pb-10 pt-6 sm:pb-12 sm:pt-7">
           <div className="container-x">
             <div className="mx-auto max-w-4xl">
               <Reveal>
@@ -1084,7 +1084,7 @@ export default function Gibaz4() {
           </div>
         </section>
 
-        <section id="social" className="border-t border-white/8 bg-[#070b0d] py-12 sm:py-16">
+        <section id="social" className="border-t border-white/8 bg-[#070b0d] py-10 sm:py-12">
           <div className="container-x">
             <div className="mx-auto max-w-4xl">
               <Reveal>
@@ -1116,7 +1116,7 @@ export default function Gibaz4() {
           </div>
         </section>
 
-        <section id="downloads" className="border-t border-white/8 py-12 sm:py-16">
+        <section id="downloads" className="border-t border-white/8 py-10 sm:py-12">
           <div className="container-x">
             <div className="mx-auto max-w-4xl">
               <Reveal>
