@@ -185,7 +185,7 @@ function CatalogManager() {
 
   const handleEdit = (p: CatalogProduct) => {
     setEditingId(p.id);
-    setCategory(p.category || "acessorios");
+    setCategory(p.category || "natacao");
     setUrl(p.isPlaceholder ? "" : p.url);
     setFullName(p.fullName);
     setShortName(p.shortName);
@@ -230,7 +230,7 @@ function CatalogManager() {
                 {editingId ? "Editar produto do catálogo" : "Adicionar produto por menu"}
               </h2>
               <p className="text-xs text-[#8ba0a8]">
-                Escolha o menu (Naturais, Suplementos, Bikes ou Acessórios) e cole o link para
+                Escolha o menu (Naturais, Suplementos, Bikes ou Natação) e cole o link para
                 buscar foto, primeiro nome e valor automaticamente.
               </p>
             </div>

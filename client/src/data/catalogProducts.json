@@ -45,13 +45,13 @@
   },
   {
     "id": "prod-5",
-    "category": "acessorios",
-    "url": "https://www.mercadolivre.com.br/",
-    "fullName": "Relógio Esportivo GPS Corrida",
-    "shortName": "Relógio",
-    "price": "R$ 299,00",
-    "image": "",
+    "category": "natacao",
+    "url": "https://s.shopee.com.br/6q2nf7WQ2M",
+    "fullName": "Kit Natação — Conjunto de Quatro Peças (Óculos, Touca, Clip Nasal e Protetores)",
+    "shortName": "Kit Natação",
+    "price": "Ver oferta",
+    "image": "/assets/gibaz4/produtos/kit-natacao.jpg",
     "published": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   }
 ]

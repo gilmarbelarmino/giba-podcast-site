@@ -1,17 +1,17 @@
 import defaultProductsJson from "@/data/catalogProducts.json";
 
-export type CatalogCategory = "naturais" | "suplementos" | "bikes" | "acessorios";
+export type CatalogCategory = "naturais" | "suplementos" | "bikes" | "natacao";
 
 export const CATALOG_CATEGORIES: Array<{ id: CatalogCategory; label: string }> = [
   { id: "naturais", label: "Naturais" },
   { id: "suplementos", label: "Suplementos" },
   { id: "bikes", label: "Bikes" },
-  { id: "acessorios", label: "Acessórios" },
+  { id: "natacao", label: "Natação" },
 ];
 
 export function getCategoryLabel(category?: string): string {
   const found = CATALOG_CATEGORIES.find((c) => c.id === category);
-  return found ? found.label : "Acessórios";
+  return found ? found.label : "Natação";
 }
 
 export interface CatalogProduct {
@@ -38,14 +38,14 @@ export interface FetchedProductMetadata {
   error?: string;
 }
 
-const LOCAL_CATALOG_KEY = "gibaz4_catalog_products_v6";
+const LOCAL_CATALOG_KEY = "gibaz4_catalog_products_v7";
 
 function normalizeProducts(raw: unknown[]): CatalogProduct[] {
   const validCats = new Set<string>(CATALOG_CATEGORIES.map((c) => c.id));
   return raw.map((item) => {
     const p = item as Partial<CatalogProduct>;
     const cat: CatalogCategory =
-      p.category && validCats.has(p.category) ? (p.category as CatalogCategory) : "acessorios";
+      p.category && validCats.has(p.category) ? (p.category as CatalogCategory) : "natacao";
     return {
       id: p.id || `prod-${Math.random().toString(36).slice(2, 8)}`,
       category: cat,
