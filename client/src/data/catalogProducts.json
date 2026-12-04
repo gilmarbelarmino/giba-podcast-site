@@ -23,14 +23,14 @@
   },
   {
     "id": "prod-3",
-    "category": "bikes",
-    "url": "https://www.mercadolivre.com.br/",
-    "fullName": "Capacete Ciclismo MTB Ventilado",
-    "shortName": "Capacete",
-    "price": "R$ 159,90",
-    "image": "",
+    "category": "naturais",
+    "url": "https://s.shopee.com.br/50b9TLnQaA",
+    "fullName": "Cúrcuma em Cápsulas — Puro Nutrition Longa + Vitamina B12 + Vitamina E",
+    "shortName": "Cúrcuma em Cápsulas",
+    "price": "Ver oferta",
+    "image": "/assets/gibaz4/produtos/curcuma-capsulas.jpg",
     "published": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "prod-4",
