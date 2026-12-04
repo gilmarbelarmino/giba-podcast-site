@@ -13,13 +13,13 @@
   {
     "id": "prod-2",
     "category": "suplementos",
-    "url": "https://www.mercadolivre.com.br/",
-    "fullName": "Creatina Monohidratada 300g",
-    "shortName": "Creatina",
-    "price": "R$ 89,90",
-    "image": "",
+    "url": "https://s.shopee.com.br/6q2neUytIV",
+    "fullName": "Whey 5w 2kg — Infinity Advanced Whey Protein",
+    "shortName": "Whey 5w 2kg",
+    "price": "Ver oferta",
+    "image": "/assets/gibaz4/produtos/whey-5w-2kg.jpg",
     "published": true,
-    "isPlaceholder": true
+    "isPlaceholder": false
   },
   {
     "id": "prod-3",

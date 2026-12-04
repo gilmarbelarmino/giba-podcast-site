@@ -38,7 +38,7 @@ export interface FetchedProductMetadata {
   error?: string;
 }
 
-const LOCAL_CATALOG_KEY = "gibaz4_catalog_products_v3";
+const LOCAL_CATALOG_KEY = "gibaz4_catalog_products_v4";
 
 function normalizeProducts(raw: unknown[]): CatalogProduct[] {
   const validCats = new Set<string>(CATALOG_CATEGORIES.map((c) => c.id));
