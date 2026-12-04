@@ -53,5 +53,16 @@
     "image": "/assets/gibaz4/produtos/kit-natacao.jpg",
     "published": true,
     "isPlaceholder": false
+  },
+  {
+    "id": "prod-6",
+    "category": "natacao",
+    "url": "https://s.shopee.com.br/20xXupDsEz",
+    "fullName": "Kit Duas Camisas UV — Manga Longa Proteção Solar",
+    "shortName": "Kit Duas Camisas UV",
+    "price": "R$ 35,98",
+    "image": "/assets/gibaz4/produtos/kit-duas-camisas-uv.jpg",
+    "published": true,
+    "isPlaceholder": false
   }
 ]
