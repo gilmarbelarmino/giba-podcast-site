@@ -64,5 +64,16 @@
     "image": "/assets/gibaz4/produtos/kit-duas-camisas-uv.jpg",
     "published": true,
     "isPlaceholder": false
+  },
+  {
+    "id": "prod-7",
+    "category": "suplementos",
+    "url": "https://vt.tiktok.com/ZS95DHpng6V89-mLDv8/",
+    "fullName": "Whey 900g — Darkness Carnibol Ultra-Concentrated Beef Protein",
+    "shortName": "Whey 900g",
+    "price": "R$ 209,99",
+    "image": "/assets/gibaz4/produtos/whey-900g.jpg",
+    "published": true,
+    "isPlaceholder": false
   }
 ]
