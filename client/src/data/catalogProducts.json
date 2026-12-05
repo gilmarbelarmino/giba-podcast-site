@@ -75,5 +75,16 @@
     "image": "/assets/gibaz4/produtos/whey-900g.jpg",
     "published": true,
     "isPlaceholder": false
+  },
+  {
+    "id": "prod-8",
+    "category": "suplementos",
+    "url": "https://vt.tiktok.com/ZS95DxuamDj4M-Ec7s2/",
+    "fullName": "Kit NAC 2 Un. — Lauton N-Acetil L-Cisteína 600mg (120 Cápsulas)",
+    "shortName": "Kit NAC 2 Un.",
+    "price": "R$ 69,95",
+    "image": "/assets/gibaz4/produtos/kit-nac-2-un.jpg",
+    "published": true,
+    "isPlaceholder": false
   }
 ]
