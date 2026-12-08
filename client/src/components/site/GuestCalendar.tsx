@@ -4,29 +4,14 @@ import {
   groupCalendarEntriesByMonth,
   type CalendarGuestEntry,
 } from "@shared/calendar";
-import { youtubeThumbnail } from "@shared/content";
-import { CalendarDays, ExternalLink, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { CalendarDays, ExternalLink, Play, X } from "lucide-react";
+import { useMemo, useState } from "react";
 import { Reveal, SectionHeading } from "./primitives";
 
-function sendYouTubeCommand(
-  iframe: HTMLIFrameElement | null,
-  func: string,
-  args: unknown[] = [],
-) {
-  if (!iframe?.contentWindow) return;
-  try {
-    iframe.contentWindow.postMessage(
-      JSON.stringify({
-        event: "command",
-        func,
-        args,
-      }),
-      "*",
-    );
-  } catch {
-    /* ignore cross-origin postMessage errors */
-  }
+function getInitialThumb(entry: CalendarGuestEntry) {
+  return entry.isShort
+    ? `https://i.ytimg.com/vi/${entry.youtubeId}/oar2.jpg`
+    : `https://i.ytimg.com/vi/${entry.youtubeId}/maxresdefault.jpg`;
 }
 
 type CalendarVideoCardProps = {
@@ -34,8 +19,9 @@ type CalendarVideoCardProps = {
   monthName: string;
   monthShort: string;
   year: number;
-  isUnmuted: boolean;
-  onToggleAudio: (entryId: string) => void;
+  isPlaying: boolean;
+  onPlay: (entryId: string) => void;
+  onStop: () => void;
 };
 
 function CalendarVideoCard({
@@ -43,134 +29,92 @@ function CalendarVideoCard({
   monthName,
   monthShort,
   year,
-  isUnmuted,
-  onToggleAudio,
+  isPlaying,
+  onPlay,
+  onStop,
 }: CalendarVideoCardProps) {
-  const cardRef = useRef<HTMLElement>(null);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [inView, setInView] = useState(false);
-
-  // Ativa o iframe automaticamente (sem áudio) quando o card entra na área visível
-  useEffect(() => {
-    const node = cardRef.current;
-    if (!node) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (entries.some(item => item.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "260px 0px" },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  // Sincroniza o estado de áudio (com som / sem som) via API do YouTube
-  useEffect(() => {
-    if (!inView) return;
-    if (isUnmuted) {
-      sendYouTubeCommand(iframeRef.current, "unMute");
-      sendYouTubeCommand(iframeRef.current, "setVolume", [100]);
-      sendYouTubeCommand(iframeRef.current, "playVideo");
-    } else {
-      sendYouTubeCommand(iframeRef.current, "mute");
-    }
-  }, [isUnmuted, inView]);
-
-  const embedSrc = useMemo(() => {
-    const origin =
-      typeof window !== "undefined" && window.location.origin
-        ? `&origin=${encodeURIComponent(window.location.origin)}`
-        : "";
-    return `https://www.youtube-nocookie.com/embed/${entry.youtubeId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${entry.youtubeId}&controls=1&modestbranding=1&rel=0&enablejsapi=1${origin}`;
-  }, [entry.youtubeId]);
-
   const youtubeUrl = entry.isShort
     ? `https://www.youtube.com/shorts/${entry.youtubeId}`
     : `https://www.youtube.com/watch?v=${entry.youtubeId}`;
 
+  const embedSrc = `https://www.youtube-nocookie.com/embed/${entry.youtubeId}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+
   return (
     <article
-      ref={cardRef}
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-xl border bg-[#0b1012] transition-all duration-300 sm:rounded-2xl",
-        isUnmuted
+        isPlaying
           ? "border-brand shadow-[0_18px_50px_-18px_rgba(46,230,214,0.65)]"
           : "border-white/10 hover:border-brand/45",
       )}
     >
-      {/* Área do vídeo (reproduz automaticamente sem áudio) */}
+      {/* Área da thumbnail do YouTube / player sob demanda */}
       <div className="relative aspect-[9/14] w-full overflow-hidden bg-[#040708]">
-        {inView ? (
-          <iframe
-            ref={iframeRef}
-            src={embedSrc}
-            title={`${entry.guest} — ${entry.day} de ${monthName} de ${year}`}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            loading="lazy"
-            className="size-full border-0"
-          />
+        {isPlaying ? (
+          <>
+            <iframe
+              src={embedSrc}
+              title={`${entry.guest} — ${entry.day} de ${monthName} de ${year}`}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="size-full border-0"
+            />
+            <button
+              type="button"
+              onClick={onStop}
+              aria-label={`Fechar vídeo de ${entry.guest}`}
+              className="absolute right-1.5 top-1.5 z-10 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/80 px-2 py-1 text-[0.58rem] font-bold uppercase tracking-[0.1em] text-white shadow-lg backdrop-blur-md transition hover:border-brand hover:text-brand sm:right-2.5 sm:top-2.5 sm:px-2.5 sm:py-1.5 sm:text-[0.65rem]"
+            >
+              <X className="size-3 sm:size-3.5" aria-hidden="true" />
+              <span>Fechar</span>
+            </button>
+          </>
         ) : (
-          <img
-            src={youtubeThumbnail(entry.youtubeId, "hq")}
-            alt={`Participação de ${entry.guest}`}
-            loading="lazy"
-            className="size-full object-cover opacity-80"
-          />
+          <button
+            type="button"
+            onClick={() => onPlay(entry.id)}
+            aria-label={`Iniciar vídeo de ${entry.guest} (${entry.day} de ${monthName} de ${year})`}
+            className="relative block size-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-brand"
+          >
+            <img
+              src={getInitialThumb(entry)}
+              alt={`Capa do vídeo de ${entry.guest}`}
+              loading="lazy"
+              className="size-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+              onError={event => {
+                const img = event.currentTarget;
+                const step = Number(img.dataset.fallbackStep || "0");
+                if (step === 0) {
+                  img.dataset.fallbackStep = "1";
+                  img.src = `https://i.ytimg.com/vi/${entry.youtubeId}/maxresdefault.jpg`;
+                } else if (step === 1) {
+                  img.dataset.fallbackStep = "2";
+                  img.src = `https://i.ytimg.com/vi/${entry.youtubeId}/hqdefault.jpg`;
+                }
+              }}
+            />
+
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/25 transition-opacity duration-300 group-hover:from-black/65" />
+
+            {/* Botão central de iniciar o vídeo */}
+            <span className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-brand/80 bg-[#04100f]/75 text-brand shadow-[0_0_36px_-6px_rgba(46,230,214,0.85)] backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-brand group-hover:bg-brand group-hover:text-[#031110] sm:size-15">
+              <Play className="size-5 translate-x-0.5 fill-current sm:size-6" aria-hidden="true" />
+            </span>
+
+            {/* Folhinha criativa de calendário (Dia + Mês) */}
+            <div
+              className="pointer-events-none absolute left-1.5 top-1.5 z-10 flex w-9 flex-col overflow-hidden rounded-lg border border-brand/40 bg-[#05080a]/90 text-center shadow-[0_10px_25px_rgba(0,0,0,0.7)] backdrop-blur-md sm:left-2.5 sm:top-2.5 sm:w-12 sm:rounded-xl"
+              aria-hidden="true"
+            >
+              <span className="bg-brand px-0.5 py-0.5 text-[0.48rem] font-extrabold uppercase tracking-[0.1em] text-[#031110] sm:px-1 sm:text-[0.58rem] sm:tracking-[0.14em]">
+                {monthShort}
+              </span>
+              <span className="font-display py-0.5 text-base leading-none text-white sm:py-1 sm:text-xl">
+                {entry.day}
+              </span>
+            </div>
+          </button>
         )}
-
-        {/* Folhinha criativa de calendário (Dia + Mês) */}
-        <div
-          className="pointer-events-none absolute left-1.5 top-1.5 z-10 flex w-9 flex-col overflow-hidden rounded-lg border border-brand/40 bg-[#05080a]/90 text-center shadow-[0_10px_25px_rgba(0,0,0,0.7)] backdrop-blur-md sm:left-2.5 sm:top-2.5 sm:w-12 sm:rounded-xl"
-          aria-label={`Dia ${entry.day} de ${monthName} de ${year}`}
-        >
-          <span className="bg-brand px-0.5 py-0.5 text-[0.48rem] font-extrabold uppercase tracking-[0.1em] text-[#031110] sm:px-1 sm:text-[0.58rem] sm:tracking-[0.14em]">
-            {monthShort}
-          </span>
-          <span className="font-display py-0.5 text-base leading-none text-white sm:py-1 sm:text-xl">
-            {entry.day}
-          </span>
-        </div>
-
-        {/* Botão de áudio: Escutar / Sem áudio */}
-        <button
-          type="button"
-          onClick={() => onToggleAudio(entry.id)}
-          aria-pressed={isUnmuted}
-          aria-label={
-            isUnmuted
-              ? `Silenciar vídeo de ${entry.guest}`
-              : `Escutar vídeo de ${entry.guest}`
-          }
-          className={cn(
-            "absolute right-1.5 top-1.5 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[0.56rem] font-bold uppercase tracking-[0.08em] shadow-lg backdrop-blur-md transition-all duration-300 sm:right-2.5 sm:top-2.5 sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[0.66rem] sm:tracking-[0.12em]",
-            isUnmuted
-              ? "border-brand bg-brand text-[#031110] shadow-[0_0_24px_rgba(46,230,214,0.85)]"
-              : "border-white/25 bg-black/75 text-white hover:border-brand hover:bg-black/90 hover:text-brand-soft",
-          )}
-        >
-          {isUnmuted ? (
-            <>
-              <Volume2 className="size-3 sm:size-3.5" aria-hidden="true" />
-              <span className="sm:hidden">Som</span>
-              <span className="hidden sm:inline">Com áudio</span>
-            </>
-          ) : (
-            <>
-              <VolumeX className="size-3 text-brand sm:size-3.5" aria-hidden="true" />
-              <span>Escutar</span>
-            </>
-          )}
-        </button>
       </div>
 
       {/* Informações compactas da participação */}
@@ -190,23 +134,21 @@ function CalendarVideoCard({
         <div className="mt-2.5 flex items-center justify-between gap-1 border-t border-white/8 pt-2 sm:mt-3 sm:pt-2.5">
           <button
             type="button"
-            onClick={() => onToggleAudio(entry.id)}
+            onClick={() => (isPlaying ? onStop() : onPlay(entry.id))}
             className={cn(
-              "inline-flex items-center gap-1 text-[0.62rem] font-semibold transition sm:text-[0.7rem]",
-              isUnmuted ? "text-brand" : "text-[#b6c4c9] hover:text-brand",
+              "inline-flex items-center gap-1 text-[0.64rem] font-semibold transition sm:text-[0.72rem]",
+              isPlaying ? "text-brand" : "text-[#d0dce0] hover:text-brand",
             )}
           >
-            {isUnmuted ? (
+            {isPlaying ? (
               <>
-                <Volume2 className="size-3 sm:size-3.5" aria-hidden="true" />
-                <span className="sm:hidden">Mudo</span>
-                <span className="hidden sm:inline">Silenciar</span>
+                <X className="size-3 sm:size-3.5" aria-hidden="true" />
+                <span>Fechar</span>
               </>
             ) : (
               <>
-                <VolumeX className="size-3 text-brand sm:size-3.5" aria-hidden="true" />
-                <span className="sm:hidden">Ouvir</span>
-                <span className="hidden sm:inline">Ativar áudio</span>
+                <Play className="size-3 fill-current text-brand sm:size-3.5" aria-hidden="true" />
+                <span>Assistir</span>
               </>
             )}
           </button>
@@ -233,16 +175,12 @@ export function GuestCalendar() {
     [],
   );
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
-  const [activeAudioId, setActiveAudioId] = useState<string | null>(null);
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
   const visibleGroups = useMemo(() => {
     if (selectedMonth === "all") return monthGroups;
     return monthGroups.filter(group => group.key === selectedMonth);
   }, [monthGroups, selectedMonth]);
-
-  const handleToggleAudio = (entryId: string) => {
-    setActiveAudioId(current => (current === entryId ? null : entryId));
-  };
 
   if (monthGroups.length === 0) return null;
 
@@ -261,7 +199,7 @@ export function GuestCalendar() {
           <SectionHeading
             eyebrow="Calendário de participações"
             title="Quem passou por aqui mês a mês"
-            description="Acompanhe os convidados por mês. Os vídeos reproduzem automaticamente sem áudio — clique em Escutar no vídeo que quiser ouvir."
+            description="Acompanhe os convidados por mês e aperte o play no vídeo que quiser assistir direto na página."
             action={
               <div
                 className="flex flex-wrap items-center gap-2"
@@ -342,8 +280,9 @@ export function GuestCalendar() {
                       monthName={group.monthName}
                       monthShort={group.monthShort}
                       year={group.year}
-                      isUnmuted={activeAudioId === entry.id}
-                      onToggleAudio={handleToggleAudio}
+                      isPlaying={playingId === entry.id}
+                      onPlay={id => setPlayingId(id)}
+                      onStop={() => setPlayingId(null)}
                     />
                   </Reveal>
                 ))}
