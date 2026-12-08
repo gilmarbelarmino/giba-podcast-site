@@ -4,6 +4,7 @@ import { About } from "@/components/site/About";
 import { Contact } from "@/components/site/Contact";
 import { Episodes } from "@/components/site/Episodes";
 import { Footer } from "@/components/site/Footer";
+import { GuestCalendar } from "@/components/site/GuestCalendar";
 import { Guests } from "@/components/site/Guests";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
@@ -27,6 +28,7 @@ export default function Home() {
         <Hero content={content} />
         <Marquee items={content.marquee} />
         <Episodes content={content} />
+        <GuestCalendar />
         <Topics topics={content.topics} />
         <About about={content.about} brand={content.brand} />
         <Stats stats={content.stats} />
