@@ -101,7 +101,7 @@ function CalendarVideoCard({
     <article
       ref={cardRef}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-[#0b1012] transition-all duration-300",
+        "group relative flex h-full flex-col overflow-hidden rounded-xl border bg-[#0b1012] transition-all duration-300 sm:rounded-2xl",
         isUnmuted
           ? "border-brand shadow-[0_18px_50px_-18px_rgba(46,230,214,0.65)]"
           : "border-white/10 hover:border-brand/45",
@@ -130,13 +130,15 @@ function CalendarVideoCard({
 
         {/* Folhinha criativa de calendário (Dia + Mês) */}
         <div
-          className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex w-12 flex-col overflow-hidden rounded-xl border border-brand/40 bg-[#05080a]/90 text-center shadow-[0_10px_25px_rgba(0,0,0,0.7)] backdrop-blur-md"
+          className="pointer-events-none absolute left-1.5 top-1.5 z-10 flex w-9 flex-col overflow-hidden rounded-lg border border-brand/40 bg-[#05080a]/90 text-center shadow-[0_10px_25px_rgba(0,0,0,0.7)] backdrop-blur-md sm:left-2.5 sm:top-2.5 sm:w-12 sm:rounded-xl"
           aria-label={`Dia ${entry.day} de ${monthName} de ${year}`}
         >
-          <span className="bg-brand px-1 py-0.5 text-[0.58rem] font-extrabold uppercase tracking-[0.14em] text-[#031110]">
+          <span className="bg-brand px-0.5 py-0.5 text-[0.48rem] font-extrabold uppercase tracking-[0.1em] text-[#031110] sm:px-1 sm:text-[0.58rem] sm:tracking-[0.14em]">
             {monthShort}
           </span>
-          <span className="font-display py-1 text-xl leading-none text-white">{entry.day}</span>
+          <span className="font-display py-0.5 text-base leading-none text-white sm:py-1 sm:text-xl">
+            {entry.day}
+          </span>
         </div>
 
         {/* Botão de áudio: Escutar / Sem áudio */}
@@ -150,7 +152,7 @@ function CalendarVideoCard({
               : `Escutar vídeo de ${entry.guest}`
           }
           className={cn(
-            "absolute right-2.5 top-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[0.66rem] font-bold uppercase tracking-[0.12em] shadow-lg backdrop-blur-md transition-all duration-300",
+            "absolute right-1.5 top-1.5 z-10 inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[0.56rem] font-bold uppercase tracking-[0.08em] shadow-lg backdrop-blur-md transition-all duration-300 sm:right-2.5 sm:top-2.5 sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-[0.66rem] sm:tracking-[0.12em]",
             isUnmuted
               ? "border-brand bg-brand text-[#031110] shadow-[0_0_24px_rgba(46,230,214,0.85)]"
               : "border-white/25 bg-black/75 text-white hover:border-brand hover:bg-black/90 hover:text-brand-soft",
@@ -158,12 +160,13 @@ function CalendarVideoCard({
         >
           {isUnmuted ? (
             <>
-              <Volume2 className="size-3.5" aria-hidden="true" />
-              <span>Com áudio</span>
+              <Volume2 className="size-3 sm:size-3.5" aria-hidden="true" />
+              <span className="sm:hidden">Som</span>
+              <span className="hidden sm:inline">Com áudio</span>
             </>
           ) : (
             <>
-              <VolumeX className="size-3.5 text-brand" aria-hidden="true" />
+              <VolumeX className="size-3 text-brand sm:size-3.5" aria-hidden="true" />
               <span>Escutar</span>
             </>
           )}
@@ -171,35 +174,39 @@ function CalendarVideoCard({
       </div>
 
       {/* Informações compactas da participação */}
-      <div className="flex flex-1 flex-col justify-between p-3.5">
+      <div className="flex flex-1 flex-col justify-between p-2.5 sm:p-3.5">
         <div>
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-brand">
-            Dia {entry.day} de {monthName} · {year}
+          <p className="truncate text-[0.56rem] font-semibold uppercase tracking-[0.08em] text-brand sm:text-[0.65rem] sm:tracking-[0.14em]">
+            Dia {entry.day} {monthShort} · {year}
           </p>
-          <h4 className="mt-1 line-clamp-1 text-sm font-semibold text-white">{entry.guest}</h4>
-          <p className="mt-1 line-clamp-2 text-[0.75rem] leading-relaxed text-muted-foreground">
+          <h4 className="mt-1 line-clamp-1 text-xs font-semibold text-white sm:text-sm">
+            {entry.guest}
+          </h4>
+          <p className="mt-1 line-clamp-2 text-[0.68rem] leading-snug text-muted-foreground sm:text-[0.75rem] sm:leading-relaxed">
             {entry.subtitle}
           </p>
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-white/8 pt-2.5">
+        <div className="mt-2.5 flex items-center justify-between gap-1 border-t border-white/8 pt-2 sm:mt-3 sm:pt-2.5">
           <button
             type="button"
             onClick={() => onToggleAudio(entry.id)}
             className={cn(
-              "inline-flex items-center gap-1 text-[0.7rem] font-semibold transition",
+              "inline-flex items-center gap-1 text-[0.62rem] font-semibold transition sm:text-[0.7rem]",
               isUnmuted ? "text-brand" : "text-[#b6c4c9] hover:text-brand",
             )}
           >
             {isUnmuted ? (
               <>
-                <Volume2 className="size-3.5" aria-hidden="true" />
-                Silenciar
+                <Volume2 className="size-3 sm:size-3.5" aria-hidden="true" />
+                <span className="sm:hidden">Mudo</span>
+                <span className="hidden sm:inline">Silenciar</span>
               </>
             ) : (
               <>
-                <VolumeX className="size-3.5 text-brand" aria-hidden="true" />
-                Ativar áudio
+                <VolumeX className="size-3 text-brand sm:size-3.5" aria-hidden="true" />
+                <span className="sm:hidden">Ouvir</span>
+                <span className="hidden sm:inline">Ativar áudio</span>
               </>
             )}
           </button>
@@ -208,11 +215,11 @@ function CalendarVideoCard({
             href={youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[0.7rem] font-medium text-[#8fa0a6] transition hover:text-brand"
+            className="inline-flex items-center gap-0.5 text-[0.62rem] font-medium text-[#8fa0a6] transition hover:text-brand sm:gap-1 sm:text-[0.7rem]"
             aria-label={`Abrir vídeo de ${entry.guest} no YouTube`}
           >
-            YouTube
-            <ExternalLink className="size-3" aria-hidden="true" />
+            <span>YouTube</span>
+            <ExternalLink className="size-2.5 sm:size-3" aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -326,8 +333,8 @@ export function GuestCalendar() {
                 />
               </div>
 
-              {/* Grade dividida em 4 colunas (desktop) e novas linhas conforme demanda do mês */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {/* Grade dividida em 2 colunas no celular e 4 colunas no computador */}
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
                 {group.entries.map((entry, idx) => (
                   <Reveal key={entry.id} delay={(idx % 4) * 70}>
                     <CalendarVideoCard
