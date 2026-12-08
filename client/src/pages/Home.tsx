@@ -12,7 +12,6 @@ import { Marquee } from "@/components/site/Marquee";
 import { Newsletter } from "@/components/site/Newsletter";
 import { Sponsorship } from "@/components/site/Sponsorship";
 import { Stats } from "@/components/site/Stats";
-import { Topics } from "@/components/site/Topics";
 
 export default function Home() {
   const { content } = useSiteContent();
@@ -29,7 +28,6 @@ export default function Home() {
         <Marquee items={content.marquee} />
         <Episodes content={content} />
         <GuestCalendar />
-        <Topics topics={content.topics} />
         <About about={content.about} brand={content.brand} />
         <Stats stats={content.stats} />
         <Guests content={content} />

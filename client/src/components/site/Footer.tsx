@@ -4,7 +4,6 @@ import { PlatformIcon } from "./primitives";
 const LINKS = [
   { label: "Episódios", href: "#episodios" },
   { label: "Calendário", href: "#calendario" },
-  { label: "Temas", href: "#temas" },
   { label: "Sobre", href: "#sobre" },
   { label: "Convidados", href: "#convidados" },
   { label: "Patrocínio", href: "#patrocinio" },
