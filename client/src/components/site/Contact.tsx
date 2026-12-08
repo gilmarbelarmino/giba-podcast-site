@@ -1,5 +1,4 @@
-import { trpc } from "@/lib/trpc";
-import { CheckCircle2, Loader2, Mail, MapPin, Send, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Mail, MapPin, MessageCircle, Send, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import type { SiteContent } from "@shared/content";
@@ -7,44 +6,90 @@ import { PlatformIcon, Reveal, SectionHeading } from "./primitives";
 
 type FormState = { name: string; email: string; subject: string; message: string };
 
+const DEFAULT_WHATSAPP = "5511961526673";
+
+function normalizeWhatsAppNumber(raw?: string) {
+  const digits = (raw || "").replace(/\D/g, "");
+  if (digits.length >= 12) return digits;
+  if (digits.length === 10 || digits.length === 11) return `55${digits}`;
+  return DEFAULT_WHATSAPP;
+}
+
+function buildContactWhatsAppUrl(whatsappNumber: string, form: FormState) {
+  const lines = [
+    "Olá! Vim pelo site do *GIBA Podcast*.",
+    "",
+    `*Assunto:* ${form.subject.trim()}`,
+    `*Nome:* ${form.name.trim()}`,
+    `*E-mail:* ${form.email.trim()}`,
+    "",
+    "*Mensagem:*",
+    form.message.trim(),
+  ];
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 export function Contact({ content }: { content: SiteContent }) {
   const { contact, social } = content;
+  const whatsappNumber = normalizeWhatsAppNumber(contact.whatsapp);
+
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
     subject: contact.subjects[0] ?? "Outro assunto",
     message: "",
   });
-  const [sent, setSent] = useState(false);
-
-  const mutation = trpc.contact.submit.useMutation({
-    onSuccess: () => {
-      setSent(true);
-      setForm({ name: "", email: "", subject: contact.subjects[0] ?? "Outro assunto", message: "" });
-      toast.success("Mensagem enviada! A produção responde em breve.");
-    },
-    onError: error => {
-      toast.error(error.message || "Não foi possível enviar agora.");
-    },
-  });
+  const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState<string | null>(null);
 
   const update = (field: keyof FormState) => (event: { target: { value: string } }) =>
     setForm(current => ({ ...current, [field]: event.target.value }));
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
-    if (form.message.trim().length < 10) {
-      toast.error("Escreva um pouco mais sobre sua proposta (mínimo 10 caracteres).");
+
+    if (form.name.trim().length < 2) {
+      toast.error("Informe seu nome.");
       return;
     }
-    mutation.mutate(form);
+    if (!form.email.trim()) {
+      toast.error("Informe seu e-mail.");
+      return;
+    }
+    if (form.message.trim().length < 5) {
+      toast.error("Escreva uma breve mensagem antes de enviar.");
+      return;
+    }
+
+    const whatsappUrl = buildContactWhatsAppUrl(whatsappNumber, form);
+    setLastWhatsAppUrl(whatsappUrl);
+
+    const opened = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = whatsappUrl;
+    }
+
+    toast.success("Abrindo WhatsApp com sua mensagem pronta para envio!");
+  };
+
+  const resetForm = () => {
+    setLastWhatsAppUrl(null);
+    setForm({
+      name: "",
+      email: "",
+      subject: contact.subjects[0] ?? "Outro assunto",
+      message: "",
+    });
   };
 
   return (
     <section id="contato" className="relative py-24 lg:py-28">
       <div className="container-x">
         <Reveal>
-          <SectionHeading eyebrow={contact.eyebrow} title={contact.title} description={contact.description} />
+          <SectionHeading
+            eyebrow={contact.eyebrow}
+            title={contact.title}
+            description={contact.description}
+          />
         </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
@@ -75,11 +120,15 @@ export function Contact({ content }: { content: SiteContent }) {
                   Onde gravamos
                 </p>
                 <p className="mt-1 text-[1rem] font-medium text-white">{contact.location}</p>
-                {contact.whatsapp ? (
-                  <a href={`https://wa.me/${contact.whatsapp}`} className="mt-1 block text-sm text-brand">
-                    WhatsApp: {contact.whatsapp}
-                  </a>
-                ) : null}
+                <a
+                  href={`https://wa.me/${whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-[#25D366] hover:underline"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  WhatsApp: (11) 96152-6673
+                </a>
               </div>
             </div>
 
@@ -111,18 +160,32 @@ export function Contact({ content }: { content: SiteContent }) {
           <Reveal delay={120}>
             <div className="card-surface relative overflow-hidden p-6 sm:p-8">
               <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-brand/10 blur-3xl" />
-              {sent ? (
+              {lastWhatsAppUrl ? (
                 <div className="relative flex min-h-[420px] flex-col items-center justify-center gap-4 text-center">
-                  <span className="grid size-16 place-items-center rounded-full border border-brand/40 bg-brand/10 text-brand">
+                  <span className="grid size-16 place-items-center rounded-full border border-[#25D366]/50 bg-[#25D366]/15 text-[#25D366]">
                     <CheckCircle2 className="size-8" />
                   </span>
-                  <h3 className="font-display text-2xl uppercase text-white">Mensagem enviada</h3>
+                  <h3 className="font-display text-2xl uppercase text-white">
+                    Mensagem pronta no WhatsApp
+                  </h3>
                   <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                    Obrigado pelo contato. A produção do GIBA Podcast responde pelo e-mail informado.
+                    Abrimos o WhatsApp com todas as suas informações preenchidas. É só tocar em
+                    enviar por lá!
                   </p>
-                  <button type="button" onClick={() => setSent(false)} className="btn btn-ghost mt-2">
-                    Enviar outra mensagem
-                  </button>
+                  <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+                    <a
+                      href={lastWhatsAppUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn bg-[#25D366] text-[#04140a] shadow-[0_0_28px_-8px_rgba(37,211,102,0.85)] hover:bg-[#3bf07c]"
+                    >
+                      <MessageCircle className="size-4" />
+                      Abrir no WhatsApp
+                    </a>
+                    <button type="button" onClick={resetForm} className="btn btn-ghost">
+                      Enviar outra mensagem
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="relative flex flex-col gap-4">
@@ -170,7 +233,7 @@ export function Contact({ content }: { content: SiteContent }) {
                     Mensagem
                     <textarea
                       required
-                      minLength={10}
+                      minLength={5}
                       maxLength={5000}
                       rows={6}
                       value={form.message}
@@ -181,16 +244,13 @@ export function Contact({ content }: { content: SiteContent }) {
                   </label>
 
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[0.72rem] text-[#6f8088]">
-                      Resposta em até 2 dias úteis.
+                    <span className="inline-flex items-center gap-1.5 text-[0.72rem] text-[#8ba0a8]">
+                      <MessageCircle className="size-3.5 text-[#25D366]" aria-hidden="true" />
+                      Abre direto no WhatsApp com os dados preenchidos.
                     </span>
-                    <button type="submit" disabled={mutation.isPending} className="btn btn-primary disabled:opacity-60">
-                      {mutation.isPending ? (
-                        <Loader2 className="size-4 animate-spin" />
-                      ) : (
-                        <Send className="size-4" />
-                      )}
-                      {mutation.isPending ? "Enviando..." : "Enviar mensagem"}
+                    <button type="submit" className="btn btn-primary">
+                      <Send className="size-4" />
+                      Enviar mensagem
                     </button>
                   </div>
                 </form>

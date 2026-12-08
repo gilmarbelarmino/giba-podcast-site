@@ -412,9 +412,9 @@ export const DEFAULT_CONTENT: SiteContent = {
     eyebrow: "Fale com a produção",
     title: "Patrocínio, convite ou sugestão de pauta",
     description:
-      "Conte em poucas linhas o que você quer propor. A produção CETUSG responde pelo e-mail informado.",
+      "Preencha os campos abaixo e clique em Enviar mensagem para abrir direto no nosso WhatsApp com tudo pronto.",
     email: "contato@gibapodcast.com.br",
-    whatsapp: "",
+    whatsapp: "5511961526673",
     location: "Estúdio GIBA Podcast",
     subjects: [
       "Patrocínio / parceria",
