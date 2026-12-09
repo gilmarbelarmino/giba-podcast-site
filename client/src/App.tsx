@@ -14,7 +14,13 @@ const Admin = lazy(() => import("./pages/Admin"));
 function Router() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
+      <Route path={"/"}>{() => <Home section="inicio" />}</Route>
+      <Route path={"/episodios"}>{() => <Home section="episodios" />}</Route>
+      <Route path={"/calendario"}>{() => <Home section="calendario" />}</Route>
+      <Route path={"/sobre"}>{() => <Home section="sobre" />}</Route>
+      <Route path={"/convidados"}>{() => <Home section="convidados" />}</Route>
+      <Route path={"/contato"}>{() => <Home section="contato" />}</Route>
+      <Route path={"/patrocinio"}>{() => <Home section="contato" />}</Route>
       <Route path={"/gibaz4"} component={Gibaz4} />
       <Route path={"/gibaz4/painel"} component={Gibaz4Painel} />
       <Route path={"/admin"}>

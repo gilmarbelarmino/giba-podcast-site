@@ -1,13 +1,14 @@
 import type { SiteContent } from "@shared/content";
+import { Link } from "wouter";
 import { PlatformIcon } from "./primitives";
 
 const LINKS = [
-  { label: "Episódios", href: "#episodios" },
-  { label: "Calendário", href: "#calendario" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Convidados", href: "#convidados" },
-  { label: "Patrocínio", href: "#patrocinio" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/" },
+  { label: "Episódios", href: "/episodios" },
+  { label: "Calendário", href: "/calendario" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Convidados", href: "/convidados" },
+  { label: "Contato", href: "/contato" },
   { label: "Conheça o Giba", href: "/gibaz4" },
 ];
 
@@ -19,7 +20,7 @@ export function Footer({ content }: { content: SiteContent }) {
       <div className="container-x">
         <div className="grid gap-12 pb-12 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
-            <a href="#inicio" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <img
                 src={content.brand.logoUrl}
                 alt={`Logotipo ${content.brand.name}`}
@@ -36,7 +37,7 @@ export function Footer({ content }: { content: SiteContent }) {
                   {content.brand.tagline}
                 </span>
               </span>
-            </a>
+            </Link>
             <p className="mt-5 max-w-sm font-script text-[1.5rem] leading-tight text-brand-soft">
               {content.footer.tagline}
             </p>
@@ -52,9 +53,9 @@ export function Footer({ content }: { content: SiteContent }) {
             <ul className="mt-4 grid grid-cols-2 gap-2.5">
               {LINKS.map(link => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-[0.88rem] text-[#b8c5ca] transition hover:text-brand">
+                  <Link href={link.href} className="text-[0.88rem] text-[#b8c5ca] transition hover:text-brand">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -95,9 +96,9 @@ export function Footer({ content }: { content: SiteContent }) {
           </p>
           <div className="flex items-center gap-5">
             <span>Apresentação: {content.brand.presenter}</span>
-            <a href="/admin" className="transition hover:text-brand">
+            <Link href="/admin" className="transition hover:text-brand">
               Área do produtor
-            </a>
+            </Link>
           </div>
         </div>
       </div>

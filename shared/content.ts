@@ -140,7 +140,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     primaryCtaLabel: "Assistir no YouTube",
     primaryCtaHref: "https://www.youtube.com/@gibapodcast",
     secondaryCtaLabel: "Quero contar minha história",
-    secondaryCtaHref: "#contato",
+    secondaryCtaHref: "/contato",
     image: "/assets/estudio-giba.jpg",
     imageCaption: "Estúdio GIBA Podcast · gravação com Dra. Queli Meireles",
     badge: "Novo episódio no ar",

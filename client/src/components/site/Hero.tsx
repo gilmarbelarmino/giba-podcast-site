@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, Play, Youtube } from "lucide-react";
+import { Link } from "wouter";
 import type { SiteContent } from "@shared/content";
 import { Waveform } from "./primitives";
 
@@ -6,6 +7,7 @@ export function Hero({ content }: { content: SiteContent }) {
   const { hero, brand, stats } = content;
   const subscribers = stats[0];
   const videos = stats[1];
+  const secondaryHref = hero.secondaryCtaHref === "#contato" ? "/contato" : hero.secondaryCtaHref;
 
   return (
     <section id="inicio" className="relative isolate overflow-hidden pb-10 pt-32 sm:pt-36 lg:pb-14 lg:pt-40">
@@ -70,10 +72,17 @@ export function Hero({ content }: { content: SiteContent }) {
               {hero.primaryCtaLabel}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
-            <a href={hero.secondaryCtaHref} className="btn btn-ghost">
-              {hero.secondaryCtaLabel}
-              <ArrowDownRight className="size-4" />
-            </a>
+            {secondaryHref.startsWith("/") ? (
+              <Link href={secondaryHref} className="btn btn-ghost">
+                {hero.secondaryCtaLabel}
+                <ArrowDownRight className="size-4" />
+              </Link>
+            ) : (
+              <a href={secondaryHref} className="btn btn-ghost">
+                {hero.secondaryCtaLabel}
+                <ArrowDownRight className="size-4" />
+              </a>
+            )}
           </div>
 
           <dl
@@ -151,9 +160,16 @@ export function Hero({ content }: { content: SiteContent }) {
         </div>
       </div>
 
-      <div className="container-x mt-10 hidden items-center gap-3 text-[0.68rem] uppercase tracking-[0.3em] text-[#5f7178] lg:flex">
-        <span className="h-8 w-px bg-gradient-to-b from-brand/80 to-transparent" />
-        Role para ouvir as histórias
+      <div className="container-x mt-10 hidden items-center gap-4 text-[0.68rem] uppercase tracking-[0.26em] text-[#7a8c94] lg:flex">
+        <Link href="/episodios" className="inline-flex items-center gap-2 transition hover:text-brand">
+          <span>Ver episódios</span>
+          <ArrowUpRight className="size-3.5 text-brand" />
+        </Link>
+        <span className="text-white/20">·</span>
+        <Link href="/calendario" className="inline-flex items-center gap-2 transition hover:text-brand">
+          <span>Ver calendário</span>
+          <ArrowUpRight className="size-3.5 text-brand" />
+        </Link>
       </div>
     </section>
   );

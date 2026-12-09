@@ -1,19 +1,21 @@
 import { cn } from "@/lib/utils";
 import { Menu, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
 import type { SiteContent } from "@shared/content";
 
 const NAV_ITEMS = [
-  { label: "Episódios", href: "#episodios" },
-  { label: "Calendário", href: "#calendario" },
-  { label: "Sobre", href: "#sobre" },
-  { label: "Convidados", href: "#convidados" },
-  { label: "Patrocínio", href: "#patrocinio" },
-  { label: "Contato", href: "#contato" },
+  { label: "Início", href: "/" },
+  { label: "Episódios", href: "/episodios" },
+  { label: "Calendário", href: "/calendario" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Convidados", href: "/convidados" },
+  { label: "Contato", href: "/contato" },
   { label: "Conheça o Giba", href: "/gibaz4" },
 ];
 
 export function Header({ brand }: { brand: SiteContent["brand"] }) {
+  const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
@@ -28,7 +30,7 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [location]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -36,6 +38,11 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  const isActive = (href: string) => {
+    if (href === "/contato" && location === "/patrocinio") return true;
+    return location === href;
+  };
 
   return (
     <>
@@ -49,13 +56,13 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-[65] transition-all duration-500",
-          scrolled
-            ? "border-b border-white/8 bg-[#050708]/85 backdrop-blur-xl"
+          scrolled || location !== "/"
+            ? "border-b border-white/8 bg-[#050708]/90 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6">
-          <a href="#inicio" className="group flex items-center gap-3" aria-label="GIBA Podcast — início">
+          <Link href="/" className="group flex items-center gap-3" aria-label="GIBA Podcast — início">
             <span className="relative grid size-11 place-items-center">
               <span className="absolute inset-0 rounded-full bg-brand/25 blur-md transition group-hover:bg-brand/40" />
               <img
@@ -74,18 +81,27 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
                 {brand.tagline}
               </span>
             </span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
-            {NAV_ITEMS.map(item => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="relative rounded-full px-3.5 py-2 text-[0.86rem] font-medium text-[#c3ced3] transition-colors hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map(item => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative rounded-full px-3.5 py-2 text-[0.86rem] font-medium transition-colors",
+                    active
+                      ? "border border-brand/35 bg-brand/12 text-brand-soft"
+                      : "text-[#c3ced3] hover:bg-white/[0.04] hover:text-white",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -146,19 +162,28 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
           </div>
 
           <nav className="flex flex-col gap-1" aria-label="Navegação mobile">
-            {NAV_ITEMS.map((item, index) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex items-baseline gap-4 rounded-xl px-3 py-3 text-2xl font-display uppercase tracking-wide text-white/90 transition hover:bg-white/5 hover:text-brand"
-              >
-                <span className="text-[0.65rem] font-sans font-semibold tracking-[0.2em] text-brand/70">
-                  0{index + 1}
-                </span>
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item, index) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-baseline gap-4 rounded-xl px-3 py-3 font-display text-2xl uppercase tracking-wide transition",
+                    active
+                      ? "bg-brand/12 text-brand"
+                      : "text-white/90 hover:bg-white/5 hover:text-brand",
+                  )}
+                >
+                  <span className="font-sans text-[0.65rem] font-semibold tracking-[0.2em] text-brand/70">
+                    0{index + 1}
+                  </span>
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <a

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mic, Play, Sparkles } from "lucide-react";
+import { Link } from "wouter";
 import { youtubeThumbnail, type SiteContent } from "@shared/content";
 import { Reveal, SectionHeading, useSpotlight } from "./primitives";
 
@@ -15,10 +16,10 @@ export function Guests({ content }: { content: SiteContent }) {
             title={guestsSection.title}
             description={guestsSection.description}
             action={
-              <a href="#contato" className="btn btn-ghost">
+              <Link href="/contato" className="btn btn-ghost">
                 <Mic className="size-4" />
                 {guestsSection.ctaLabel}
-              </a>
+              </Link>
             }
           />
         </Reveal>
@@ -73,8 +74,8 @@ export function Guests({ content }: { content: SiteContent }) {
           })}
 
           <Reveal delay={guests.length * 90} className="self-start sm:col-span-1 lg:col-span-2">
-            <a
-              href="#contato"
+            <Link
+              href="/contato"
               className="group flex min-h-[260px] flex-col items-start justify-center gap-6 rounded-[1.25rem] border border-dashed border-brand/35 bg-brand/[0.04] p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand hover:bg-brand/[0.08] sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
@@ -94,7 +95,7 @@ export function Guests({ content }: { content: SiteContent }) {
                 Enviar minha história
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
-            </a>
+            </Link>
           </Reveal>
         </div>
       </div>
