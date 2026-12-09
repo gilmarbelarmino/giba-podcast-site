@@ -25,6 +25,10 @@ export type Episode = {
   description: string;
   type: EpisodeType;
   featured: boolean;
+  /** True quando o vídeo está sendo transmitido ao vivo no momento */
+  isLiveNow?: boolean;
+  /** Metadado complementar retornado pelo YouTube (ex.: "Transmitido há 14 h") */
+  metaLabel?: string;
 };
 
 export type Guest = {
@@ -162,17 +166,69 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   episodes: [
     {
+      id: "yt-live-D8wMXXwcgw4",
+      title: "Lar de Campeões: esporte, acolhimento e transformação | Selma Aparecida",
+      guest: "Selma Aparecida",
+      date: "2026-12-09",
+      duration: "1:15:45",
+      category: "Esporte e Qualidade de Vida",
+      youtubeId: "D8wMXXwcgw4",
+      description:
+        "E se uma oportunidade no esporte pudesse transformar a história de uma criança? Gilmar Belarmino recebe Selma Aparecida, uma das fundadoras do Lar Nossa Senhora Aparecida, para uma conversa sobre acolhimento, esporte e transformação.",
+      type: "Ao vivo",
+      featured: true,
+    },
+    {
+      id: "yt-live-8WlYgkvjrEE",
+      title: "Antes de fechar negócio: cuidados na compra de imóveis e veículos | Raphael Novais",
+      guest: "Raphael Novais",
+      date: "2026-12-02",
+      duration: "59:51",
+      category: "Vida Real",
+      youtubeId: "8WlYgkvjrEE",
+      description:
+        "Antes de fechar negócio, você sabe o que precisa verificar? Comprar um imóvel, trocar de carro ou identificar uma oportunidade são decisões que pedem preparo, análise e atenção aos detalhes.",
+      type: "Ao vivo",
+      featured: false,
+    },
+    {
+      id: "yt-live-qipoQt7xv10",
+      title: "Talentos do Capão para o mundo: ONG de atletas",
+      guest: "Talentos do Capão",
+      date: "2026-11-25",
+      duration: "55:26",
+      category: "Esporte e Qualidade de Vida",
+      youtubeId: "qipoQt7xv10",
+      description:
+        "Do Capão para o mundo: uma história de esporte, oportunidades e transformação! Conheça o trabalho da ONG Talentos do Capão, que desde 2010 transforma vidas por meio do esporte.",
+      type: "Ao vivo",
+      featured: false,
+    },
+    {
+      id: "yt-live-m8PIZG8xnRI",
+      title: "GIBA PODCAST | Gilmar Belarmino e Thiago Campoi",
+      guest: "Thiago Campoi",
+      date: "2026-11-13",
+      duration: "1:02:56",
+      category: "Vida Real",
+      youtubeId: "m8PIZG8xnRI",
+      description:
+        "Bate-papo ao vivo com Gilmar Belarmino e Thiago Campoi repleto de histórias reais, troca de ideias, empreendedorismo e superação.",
+      type: "Ao vivo",
+      featured: false,
+    },
+    {
       id: "ep-thiago-campoi",
       title: "De pioneiro do bossaball a dono de escola de inglês: a trajetória de Thiago Campoi",
       guest: "Thiago Campoi",
       date: "2026-11-13",
-      duration: "Último episódio",
+      duration: "Episódio completo",
       category: "Vida Real",
       youtubeId: "5CzKRktl8_U",
       description:
         "Ex-atleta e pioneiro do bossaball no Brasil, Thiago Campoi rodou o mundo jogando, aprendeu inglês na prática, viveu intercâmbio na Austrália e transformou um convite para dar aulas na compra da sua própria unidade da IW English School Santo Eduardo.",
       type: "Episódio",
-      featured: true,
+      featured: false,
     },
     {
       id: "ep-revalida",

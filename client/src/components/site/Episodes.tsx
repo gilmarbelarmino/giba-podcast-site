@@ -67,7 +67,35 @@ function Thumb({ episode, className }: { episode: Episode; className?: string })
   );
 }
 
+type LiveApiStream = Episode & {
+  isUpcoming?: boolean;
+  url?: string;
+};
+
+type LiveApiResponse = {
+  ok: boolean;
+  latestLive?: LiveApiStream | null;
+  upcomingLive?: LiveApiStream | null;
+  streams?: LiveApiStream[];
+};
+
+const FILTER_LABELS: Record<Filter, string> = {
+  Todos: "Todos",
+  Episódio: "Episódios",
+  Corte: "Cortes",
+  Short: "Shorts",
+  "Ao vivo": "Ao vivo",
+};
+
 function TypeBadge({ episode }: { episode: Episode }) {
+  if (episode.isLiveNow) {
+    return (
+      <span className="chip border-red-400/50 bg-red-600/90 text-white shadow-[0_0_24px_rgba(239,68,68,0.65)] backdrop-blur">
+        <span className="size-2 animate-pulse rounded-full bg-white" aria-hidden="true" />
+        Ao vivo agora
+      </span>
+    );
+  }
   const Icon = episode.type === "Ao vivo" ? Radio : episode.type === "Corte" || episode.type === "Short" ? Scissors : Play;
   return (
     <span className="chip border-white/20 bg-black/60 backdrop-blur">
@@ -157,18 +185,82 @@ function PlayerModal({ episode, onClose }: { episode: Episode; onClose: () => vo
 export function Episodes({ content }: { content: SiteContent }) {
   const [filter, setFilter] = useState<Filter>("Todos");
   const [playing, setPlaying] = useState<Episode | null>(null);
+  const [liveStreams, setLiveStreams] = useState<LiveApiStream[]>([]);
+  const [upcomingLive, setUpcomingLive] = useState<LiveApiStream | null>(null);
+  const [syncedFromYouTube, setSyncedFromYouTube] = useState(false);
   const spotlight = useSpotlight();
 
+  // Sincroniza automaticamente os vídeos ao vivo mais recentes do canal @gibapodcast
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/youtube-live.php")
+      .then(res => (res.ok ? res.json() : null))
+      .then((data: LiveApiResponse | null) => {
+        if (cancelled || !data?.ok) return;
+        if (Array.isArray(data.streams) && data.streams.length > 0) {
+          setLiveStreams(data.streams);
+          setSyncedFromYouTube(true);
+        }
+        if (data.upcomingLive) {
+          setUpcomingLive(data.upcomingLive);
+        }
+      })
+      .catch(() => {
+        // Fallback silencioso para o catálogo local em shared/content.ts
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const mergedEpisodes = useMemo(() => {
+    if (liveStreams.length === 0) return content.episodes;
+
+    const existingByYoutubeId = new Map<string, Episode>();
+    for (const ep of content.episodes) {
+      if (!existingByYoutubeId.has(ep.youtubeId)) {
+        existingByYoutubeId.set(ep.youtubeId, ep);
+      }
+    }
+
+    const seenLiveIds = new Set<string>();
+    const normalizedLives: Episode[] = liveStreams.map((stream, index) => {
+      seenLiveIds.add(stream.youtubeId);
+      const existing = existingByYoutubeId.get(stream.youtubeId);
+      return {
+        id: existing?.id ?? stream.id,
+        title: stream.title || existing?.title || "Transmissão ao vivo · GIBA Podcast",
+        guest: existing?.guest || stream.guest || "GIBA Podcast",
+        date: stream.date || existing?.date || "",
+        duration: stream.isLiveNow ? "Ao vivo agora" : (stream.duration || existing?.duration || "Ao vivo"),
+        category: existing?.category ?? stream.category ?? "Vida Real",
+        youtubeId: stream.youtubeId,
+        thumbnail: existing?.thumbnail,
+        description: existing?.description || stream.description,
+        type: "Ao vivo",
+        featured: index === 0,
+        isLiveNow: Boolean(stream.isLiveNow),
+        metaLabel: stream.metaLabel,
+      };
+    });
+
+    const remaining = content.episodes
+      .filter(ep => !seenLiveIds.has(ep.youtubeId))
+      .map(ep => ({ ...ep, featured: false }));
+
+    return [...normalizedLives, ...remaining];
+  }, [content.episodes, liveStreams]);
+
   const featured = useMemo(
-    () => content.episodes.find(episode => episode.featured) ?? content.episodes[0],
-    [content.episodes],
+    () => mergedEpisodes.find(episode => episode.featured) ?? mergedEpisodes[0],
+    [mergedEpisodes],
   );
 
   const list = useMemo(() => {
-    const others = content.episodes.filter(episode => episode.id !== featured?.id);
+    const others = mergedEpisodes.filter(episode => episode.id !== featured?.id);
     if (filter === "Todos") return others;
     return others.filter(episode => episode.type === filter);
-  }, [content.episodes, featured?.id, filter]);
+  }, [mergedEpisodes, featured?.id, filter]);
 
   if (!featured) return null;
 
@@ -196,8 +288,39 @@ export function Episodes({ content }: { content: SiteContent }) {
           />
         </Reveal>
 
-        {/* Destaque */}
-        <Reveal delay={80} className="mt-12">
+        {/* Aviso compacto da próxima live agendada no canal, quando existir */}
+        {upcomingLive ? (
+          <Reveal delay={40} className="mt-8">
+            <a
+              href={`https://www.youtube.com/watch?v=${upcomingLive.youtubeId}`}
+              target="_blank"
+              rel="noreferrer"
+              className="group flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand/30 bg-brand/[0.07] px-5 py-3.5 transition hover:border-brand/60 hover:bg-brand/[0.12]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-brand/15 px-2.5 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-brand">
+                  <Radio className="size-3" />
+                  Próxima live
+                </span>
+                <p className="truncate text-sm font-medium text-white">
+                  {upcomingLive.title}
+                </p>
+                {upcomingLive.metaLabel ? (
+                  <span className="hidden text-xs text-muted-foreground md:inline">
+                    · {upcomingLive.metaLabel}
+                  </span>
+                ) : null}
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand group-hover:text-brand-soft">
+                Ativar lembrete
+                <ArrowUpRight className="size-3.5" />
+              </span>
+            </a>
+          </Reveal>
+        ) : null}
+
+        {/* Destaque (sempre o último vídeo ao vivo do canal @gibapodcast) */}
+        <Reveal delay={80} className={upcomingLive ? "mt-6" : "mt-12"}>
           <article
             {...spotlight}
             className="card-surface spotlight group grid overflow-hidden lg:grid-cols-[1.25fr_1fr]"
@@ -235,6 +358,12 @@ export function Episodes({ content }: { content: SiteContent }) {
                     <CalendarDays className="size-3.5" />
                     {formatEpisodeDate(featured.date)}
                   </span>
+                  {syncedFromYouTube ? (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[0.62rem] text-white/75">
+                      <span className="size-1.5 rounded-full bg-brand" />
+                      Último ao vivo
+                    </span>
+                  ) : null}
                 </div>
                 <h3 className="mt-5 text-[clamp(1.5rem,2.6vw,2.3rem)] font-semibold leading-tight text-white">
                   {featured.title}
@@ -249,7 +378,7 @@ export function Episodes({ content }: { content: SiteContent }) {
               <div className="flex flex-wrap gap-3">
                 <button type="button" onClick={() => setPlaying(featured)} className="btn btn-primary">
                   <Play className="size-4 fill-current" />
-                  Assistir agora
+                  {featured.isLiveNow ? "Assistir ao vivo" : "Assistir agora"}
                 </button>
                 <a
                   href={`https://www.youtube.com/watch?v=${featured.youtubeId}`}
@@ -281,7 +410,7 @@ export function Episodes({ content }: { content: SiteContent }) {
                   : "border-white/12 text-[#a9b8bd] hover:border-white/30 hover:text-white",
               )}
             >
-              {item === "Todos" ? "Todos" : `${item}s`}
+              {FILTER_LABELS[item]}
             </button>
           ))}
           <span className="ml-auto text-[0.72rem] uppercase tracking-[0.16em] text-[#5f7178]">
