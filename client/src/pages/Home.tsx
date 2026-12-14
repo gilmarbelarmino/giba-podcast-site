@@ -9,6 +9,7 @@ import { GuestCalendar } from "@/components/site/GuestCalendar";
 import { Guests } from "@/components/site/Guests";
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
+import { JoinUs } from "@/components/site/JoinUs";
 import { Marquee } from "@/components/site/Marquee";
 import { Sponsorship } from "@/components/site/Sponsorship";
 import { Stats } from "@/components/site/Stats";
@@ -19,6 +20,7 @@ export type SiteSection =
   | "calendario"
   | "sobre"
   | "convidados"
+  | "junte-se"
   | "contato";
 
 const SECTION_TITLES: Record<SiteSection, string> = {
@@ -27,6 +29,7 @@ const SECTION_TITLES: Record<SiteSection, string> = {
   calendario: "Calendário de Participações",
   sobre: "Sobre o Podcast",
   convidados: "Convidados",
+  "junte-se": "Junte-se — Convidados e Parcerias",
   contato: "Contato e Patrocínio",
 };
 
@@ -35,6 +38,7 @@ const LEGACY_HASH_MAP: Record<string, string> = {
   "#calendario": "/calendario",
   "#sobre": "/sobre",
   "#convidados": "/convidados",
+  "#junte-se": "/convidados/junte-se",
   "#patrocinio": "/contato",
   "#contato": "/contato",
 };
@@ -88,6 +92,8 @@ export default function Home({ section = "inicio" }: { section?: SiteSection }) 
         ) : null}
 
         {section === "convidados" ? <Guests content={content} /> : null}
+
+        {section === "junte-se" ? <JoinUs content={content} /> : null}
 
         {section === "contato" ? (
           <>

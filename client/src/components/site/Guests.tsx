@@ -1,6 +1,7 @@
 import { ArrowUpRight, Mic, Play, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import { youtubeThumbnail, type SiteContent } from "@shared/content";
+import { GuestsSubNav } from "./JoinUs";
 import { Reveal, SectionHeading, useSpotlight } from "./primitives";
 
 export function Guests({ content }: { content: SiteContent }) {
@@ -8,17 +9,19 @@ export function Guests({ content }: { content: SiteContent }) {
   const spotlight = useSpotlight();
 
   return (
-    <section id="convidados" className="relative py-24 lg:py-28">
+    <section id="convidados" className="relative py-20 lg:py-24">
       <div className="container-x">
+        <GuestsSubNav active="convidados" />
+
         <Reveal>
           <SectionHeading
             eyebrow={guestsSection.eyebrow}
             title={guestsSection.title}
             description={guestsSection.description}
             action={
-              <Link href="/contato" className="btn btn-ghost">
-                <Mic className="size-4" />
-                {guestsSection.ctaLabel}
+              <Link href="/convidados/junte-se" className="btn btn-primary">
+                <Sparkles className="size-4" />
+                Junte-se
               </Link>
             }
           />
