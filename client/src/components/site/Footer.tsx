@@ -7,7 +7,7 @@ const LINKS = [
   { label: "Episódios", href: "/episodios" },
   { label: "Calendário", href: "/calendario" },
   { label: "Sobre", href: "/sobre" },
-  { label: "Junte-se", href: "/junte-se" },
+  { label: "Participe", href: "/participe" },
   { label: "Contato", href: "/contato" },
   { label: "Conheça o Giba", href: "/gibaz4" },
 ];

@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "Episódios", href: "/episodios" },
   { label: "Calendário", href: "/calendario" },
   { label: "Sobre", href: "/sobre" },
-  { label: "Junte-se", href: "/junte-se" },
+  { label: "Participe", href: "/participe" },
   { label: "Contato", href: "/contato" },
   { label: "Conheça o Giba", href: "/gibaz4" },
 ];
@@ -42,8 +42,8 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
   const isActive = (href: string) => {
     if (href === "/contato" && location === "/patrocinio") return true;
     if (
-      href === "/junte-se" &&
-      (location === "/convidados" || location === "/convidados/junte-se")
+      href === "/participe" &&
+      (location === "/junte-se" || location === "/convidados" || location === "/convidados/junte-se")
     ) {
       return true;
     }

@@ -487,7 +487,10 @@ export const DEFAULT_CONTENT: SiteContent = {
     successMessage: "Pronto! Você está na lista do GIBA Podcast.",
   },
   social: [
+    { id: "instagram", platform: "Instagram", url: "https://www.instagram.com/gibapodcast/" },
     { id: "youtube", platform: "YouTube", url: "https://www.youtube.com/@gibapodcast" },
+    { id: "tiktok", platform: "TikTok", url: "https://www.tiktok.com/@gibaaz4" },
+    { id: "spotify", platform: "Spotify", url: "https://open.spotify.com/search/Giba%20Podcast" },
   ],
   footer: {
     tagline: "Histórias que inspiram, conexões que geram oportunidades.",

@@ -28,8 +28,8 @@ const SECTION_TITLES: Record<SiteSection, string> = {
   episodios: "Episódios",
   calendario: "Calendário de Participações",
   sobre: "Sobre o Podcast",
-  convidados: "Junte-se",
-  "junte-se": "Junte-se",
+  convidados: "Participe",
+  "junte-se": "Participe",
   contato: "Contato e Patrocínio",
 };
 
@@ -37,8 +37,9 @@ const LEGACY_HASH_MAP: Record<string, string> = {
   "#episodios": "/episodios",
   "#calendario": "/calendario",
   "#sobre": "/sobre",
-  "#convidados": "/junte-se",
-  "#junte-se": "/junte-se",
+  "#convidados": "/participe",
+  "#junte-se": "/participe",
+  "#participe": "/participe",
   "#patrocinio": "/contato",
   "#contato": "/contato",
 };

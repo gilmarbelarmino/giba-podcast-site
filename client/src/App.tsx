@@ -18,6 +18,7 @@ function Router() {
       <Route path={"/episodios"}>{() => <Home section="episodios" />}</Route>
       <Route path={"/calendario"}>{() => <Home section="calendario" />}</Route>
       <Route path={"/sobre"}>{() => <Home section="sobre" />}</Route>
+      <Route path={"/participe"}>{() => <Home section="junte-se" />}</Route>
       <Route path={"/junte-se"}>{() => <Home section="junte-se" />}</Route>
       <Route path={"/convidados/junte-se"}>{() => <Home section="junte-se" />}</Route>
       <Route path={"/convidados"}>{() => <Home section="junte-se" />}</Route>

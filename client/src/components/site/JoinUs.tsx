@@ -87,6 +87,21 @@ export function GuestsSubNav({ active }: { active: "convidados" | "junte-se" }) 
   );
 }
 
+const DEFAULT_SOCIAL_URLS: Record<"Instagram" | "YouTube" | "TikTok" | "Spotify", string> = {
+  Instagram: "https://www.instagram.com/gibapodcast/",
+  YouTube: "https://www.youtube.com/@gibapodcast",
+  TikTok: "https://www.tiktok.com/@gibaaz4",
+  Spotify: "https://open.spotify.com/search/Giba%20Podcast",
+};
+
+function resolveSocialUrl(
+  content: SiteContent,
+  platform: "Instagram" | "YouTube" | "TikTok" | "Spotify",
+) {
+  const fromContent = content.social.find(item => item.platform === platform)?.url;
+  return fromContent || DEFAULT_SOCIAL_URLS[platform];
+}
+
 const AUDIENCE_CARDS = [
   {
     platform: "Instagram" as const,
@@ -94,27 +109,31 @@ const AUDIENCE_CARDS = [
     label: "seguidores no",
     badge: "Instagram",
     accent: "from-[#f58529] via-[#dd2a7b] to-[#8134af]",
+    delay: "0s",
   },
   {
     platform: "YouTube" as const,
     value: "1.159",
     label: "inscritos no",
     badge: "YouTube",
-    accent: "from-[#ff2626] to-[#cc0000]",
+    accent: "from-[#ff3131] to-[#c40000]",
+    delay: "-1.6s",
   },
   {
     platform: "TikTok" as const,
     value: "780",
     label: "seguidores no",
     badge: "TikTok",
-    accent: "from-[#111111] to-[#1d2326]",
+    accent: "from-[#182226] via-[#0c1012] to-[#19282c]",
+    delay: "-3.2s",
   },
   {
     platform: "Spotify" as const,
     value: "890",
     label: "visualizações no",
     badge: "Spotify",
-    accent: "from-[#1ed760] to-[#149f46]",
+    accent: "from-[#22e066] to-[#129b44]",
+    delay: "-4.8s",
   },
 ];
 
@@ -355,7 +374,7 @@ export function JoinUs({ content }: { content: SiteContent }) {
               {/* Conteúdo principal da capa */}
               <div className="text-center lg:text-left">
                 <span className="eyebrow justify-center lg:justify-start">
-                  Junte-se ao GIBA Podcast
+                  Participe do GIBA Podcast
                 </span>
 
                 <div className="mt-4 flex flex-wrap items-baseline justify-center gap-x-3 lg:justify-start">
@@ -382,7 +401,7 @@ export function JoinUs({ content }: { content: SiteContent }) {
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <a
                     href={buildWhatsAppUrl(
-                      "Olá, Gilmar! Vi a página Junte-se do GIBA Podcast e quero saber como participar ou divulgar minha marca.",
+                      "Olá, Gilmar! Vi a página Participe do GIBA Podcast e quero saber como participar ou divulgar minha marca.",
                     )}
                     target="_blank"
                     rel="noreferrer"
@@ -401,7 +420,7 @@ export function JoinUs({ content }: { content: SiteContent }) {
 
             {/* Navegação rápida entre as seções da página */}
             <nav
-              aria-label="Seções da proposta Junte-se"
+              aria-label="Seções da proposta Participe"
               className="relative mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-6 lg:justify-start"
             >
               {QUICK_SECTIONS.map((sec, idx) => (
@@ -434,38 +453,57 @@ export function JoinUs({ content }: { content: SiteContent }) {
             </div>
           </Reveal>
 
-          {/* 4 cards de redes sociais */}
+          {/* 4 cards de redes sociais com ícones 3D sutis e link direto */}
           <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-            {AUDIENCE_CARDS.map((card, index) => (
-              <Reveal key={card.badge} delay={index * 75}>
-                <article
-                  {...spotlight}
-                  className="card-surface spotlight flex h-full flex-col items-center justify-between rounded-[1.35rem] border border-brand/25 bg-gradient-to-b from-[#0a181e] to-[#060d10] p-5 text-center shadow-[0_20px_50px_-30px_rgba(46,230,214,0.4)] transition hover:-translate-y-1 hover:border-brand/60 sm:p-7"
-                >
-                  <span
-                    className={cn(
-                      "grid size-13 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg sm:size-14",
-                      card.accent,
-                    )}
+            {AUDIENCE_CARDS.map((card, index) => {
+              const href = resolveSocialUrl(content, card.platform);
+              return (
+                <Reveal key={card.badge} delay={index * 75}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Abrir ${card.badge} do GIBA Podcast`}
+                    {...spotlight}
+                    className="card-surface spotlight group flex h-full flex-col items-center justify-between rounded-[1.35rem] border border-brand/25 bg-gradient-to-b from-[#0a181e] to-[#060d10] p-5 text-center shadow-[0_20px_50px_-30px_rgba(46,230,214,0.4)] transition duration-300 hover:-translate-y-1.5 hover:border-brand/75 hover:shadow-[0_28px_60px_-24px_rgba(46,230,214,0.55)] sm:p-7"
                   >
-                    <PlatformIcon platform={card.platform} className="size-7" />
-                  </span>
+                    <div className="icon-3d-stage pt-1">
+                      <span
+                        style={{ animationDelay: card.delay }}
+                        className={cn(
+                          "icon-3d-tile grid size-14 place-items-center rounded-2xl border border-white/25 bg-gradient-to-br text-white sm:size-16",
+                          card.accent,
+                        )}
+                      >
+                        <PlatformIcon
+                          platform={card.platform}
+                          className="size-7 drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)] sm:size-8"
+                        />
+                      </span>
+                      <span
+                        style={{ animationDelay: card.delay }}
+                        className="icon-3d-shadow"
+                        aria-hidden="true"
+                      />
+                    </div>
 
-                  <div className="mt-5">
-                    <p className="font-display text-[clamp(2.1rem,4.5vw,3.15rem)] leading-none tracking-tight text-white tabular-nums">
-                      {card.value}
-                    </p>
-                    <p className="mt-2 text-xs font-medium text-[#b5c7cd] sm:text-sm">
-                      {card.label}
-                    </p>
-                  </div>
+                    <div className="mt-3">
+                      <p className="font-display text-[clamp(2.1rem,4.5vw,3.15rem)] leading-none tracking-tight text-white tabular-nums">
+                        {card.value}
+                      </p>
+                      <p className="mt-2 text-xs font-medium text-[#b5c7cd] sm:text-sm">
+                        {card.label}
+                      </p>
+                    </div>
 
-                  <span className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-brand px-3 py-1.5 text-xs font-bold tracking-wide text-[#04100f] sm:text-sm">
-                    {card.badge}
-                  </span>
-                </article>
-              </Reveal>
-            ))}
+                    <span className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-3 py-1.5 text-xs font-bold tracking-wide text-[#04100f] transition group-hover:brightness-110 sm:text-sm">
+                      {card.badge}
+                      <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                  </a>
+                </Reveal>
+              );
+            })}
           </div>
 
           {/* Barra destacada de total somado */}
@@ -577,18 +615,24 @@ export function JoinUs({ content }: { content: SiteContent }) {
                         {item.showPlatforms ? (
                           <div className="mt-2.5 flex flex-wrap items-center gap-2">
                             {(["Instagram", "YouTube", "TikTok", "Spotify"] as const).map(p => (
-                              <span
+                              <a
                                 key={p}
-                                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[0.68rem] font-medium text-white/90"
+                                href={resolveSocialUrl(content, p)}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[0.68rem] font-medium text-white/90 transition hover:border-brand/60 hover:bg-brand/15 hover:text-brand-soft"
                               >
                                 <PlatformIcon platform={p} className="size-3.5 text-brand" />
                                 {p}
-                              </span>
+                              </a>
                             ))}
-                            <span className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[0.68rem] font-medium text-white/90">
+                            <Link
+                              href="/"
+                              className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 text-[0.68rem] font-medium text-white/90 transition hover:border-brand/60 hover:bg-brand/15 hover:text-brand-soft"
+                            >
                               <Globe className="size-3.5 text-brand" />
                               Site
-                            </span>
+                            </Link>
                           </div>
                         ) : null}
                       </div>
