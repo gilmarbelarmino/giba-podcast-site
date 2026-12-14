@@ -4,8 +4,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
+  Brain,
   CalendarDays,
   CheckCircle2,
+  ChevronRight,
   Clock,
   Crown,
   Gem,
@@ -15,6 +17,7 @@ import {
   MapPin,
   Megaphone,
   MessageCircle,
+  MessageCircleQuestion,
   Mic,
   MonitorPlay,
   PlayCircle,
@@ -22,6 +25,7 @@ import {
   Share2,
   Sparkles,
   Star,
+  Target,
   TrendingUp,
   Users,
   XCircle,
@@ -150,6 +154,59 @@ const STRUCTURE_ITEMS = [
   },
 ];
 
+const PODCAST_BENEFITS = [
+  {
+    icon: Crown,
+    title: "Autoridade e Notoriedade",
+    description: "Reforce sua credibilidade e seja referência no seu segmento.",
+  },
+  {
+    icon: Award,
+    title: "Marketing Pessoal",
+    description: "Conte sua história, compartilhe conhecimentos e fortaleça sua marca pessoal.",
+  },
+  {
+    icon: Users,
+    title: "Novos Clientes e Seguidores",
+    description: "Conquiste um público qualificado e gere oportunidades de negócios.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Expansão da Presença Digital",
+    description: "Amplie seu alcance com conteúdo relevante e cortes estratégicos para as redes sociais.",
+  },
+];
+
+const STRATEGY_STEPS = [
+  {
+    icon: MessageCircleQuestion,
+    title: "Perguntas com ganchos virais",
+    detail: "que despertam interesse e engajamento",
+  },
+  {
+    icon: Brain,
+    title: "PNL ativa",
+    detail: "comunicação, conexão e notoriedade",
+  },
+  {
+    icon: Scissors,
+    title: "Cortes planejados",
+    detail: "focados no seu objetivo",
+  },
+  {
+    icon: Target,
+    title: "Conteúdo alinhado à sua meta",
+    detail: "marca pessoal, serviço ou projeto",
+  },
+];
+
+const STRATEGY_RESULTS = [
+  { icon: TrendingUp, label: "Mais visibilidade e reconhecimento." },
+  { icon: Users, label: "Fortalecimento da sua autoridade." },
+  { icon: Handshake, label: "Atração de novos clientes e oportunidades." },
+  { icon: PlayCircle, label: "Conteúdo reutilizável em diversas plataformas." },
+];
+
 const SERIES_EPISODES = [
   {
     number: "01",
@@ -226,6 +283,8 @@ const PLAN_FEATURES = [
 const QUICK_SECTIONS = [
   { href: "#junte-alcance", label: "O Poder do Podcast" },
   { href: "#junte-estrutura", label: "Estrutura" },
+  { href: "#junte-beneficios", label: "Benefícios" },
+  { href: "#junte-estrategia", label: "Estratégia" },
   { href: "#junte-serie", label: "Série Exclusiva" },
   { href: "#junte-investimento", label: "Investimento" },
   { href: "#junte-planos", label: "Apoiadora ou Patrocinadora" },
@@ -544,12 +603,205 @@ export function JoinUs({ content }: { content: SiteContent }) {
         </section>
 
         {/* ================================================================
-            BLOCO 4 — SÉRIE EXCLUSIVA: PROMOÇÃO DO ENTREVISTADO (Imagem 4)
+            BLOCO 4 — BENEFÍCIOS DE ESTAR NO GIBA PODCAST
+           ================================================================ */}
+        <section id="junte-beneficios" className="pt-20 lg:pt-28">
+          <Reveal>
+            <div className="text-center">
+              <span className="eyebrow justify-center">03 · Valor para você e sua marca</span>
+              <h2 className="display-title mt-4 text-[clamp(2.1rem,4.8vw,3.6rem)] text-white">
+                BENEFÍCIOS DE ESTAR NO{" "}
+                <span className="mt-1 inline-block -skew-x-6 rounded-lg bg-brand px-4 py-1 text-[#04100f]">
+                  <span className="inline-block skew-x-6">GIBA PODCAST</span>
+                </span>
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#c6d6dc] sm:text-base">
+                Uma vitrine estratégica para você se posicionar, conquistar visibilidade e gerar
+                novas oportunidades.
+              </p>
+            </div>
+          </Reveal>
+
+          {/* 4 cards em grade 2x2 */}
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {PODCAST_BENEFITS.map((benefit, index) => {
+              const Icon = benefit.icon;
+              return (
+                <Reveal key={benefit.title} delay={index * 75}>
+                  <article
+                    {...spotlight}
+                    className="card-surface spotlight group flex h-full items-start gap-5 rounded-[1.45rem] border border-brand/35 bg-gradient-to-br from-[#091c23] via-[#071217] to-[#050b0e] p-6 shadow-[0_18px_50px_-28px_rgba(46,230,214,0.45)] transition hover:-translate-y-1 hover:border-brand/75 sm:p-7"
+                  >
+                    <span className="grid size-16 shrink-0 place-items-center rounded-full border-2 border-brand/60 bg-brand/10 text-brand shadow-[0_0_28px_-8px_rgba(46,230,214,0.75)] transition group-hover:bg-brand group-hover:text-[#04100f]">
+                      <Icon className="size-7" />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-xl font-bold leading-snug text-brand-soft sm:text-2xl">
+                        {benefit.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#d4e2e7] sm:text-[0.95rem]">
+                        {benefit.description}
+                      </p>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+
+          {/* Faixa de conversão de Benefícios */}
+          <Reveal delay={180} className="mt-7">
+            <div className="flex flex-col items-center justify-between gap-5 rounded-3xl border border-brand/45 bg-gradient-to-r from-[#071920] via-[#0a232b] to-[#071920] px-6 py-4 text-center shadow-[0_0_45px_-20px_rgba(46,230,214,0.65)] md:flex-row md:rounded-full md:px-7 md:text-left">
+              <div className="flex flex-col items-center gap-3 sm:flex-row">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-brand/45 bg-brand/12 text-brand">
+                  <Target className="size-5" />
+                </span>
+                <p className="text-sm font-semibold leading-snug text-white sm:text-base">
+                  O Giba Podcast conecta você a mais visibilidade,{" "}
+                  <span className="text-brand-soft">relacionamento e resultados reais.</span>
+                </p>
+              </div>
+              <a
+                href={buildWhatsAppUrl(
+                  "Olá, Gilmar! Vi os benefícios de participar do GIBA Podcast e quero planejar o meu episódio.",
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-extrabold text-[#04100f] shadow-[0_10px_28px_-8px_rgba(46,230,214,0.85)] transition hover:brightness-105 sm:text-sm"
+              >
+                <PlayCircle className="size-4" />
+                Fale conosco e planeje o seu episódio!
+              </a>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ================================================================
+            BLOCO 5 — ESTRATÉGIA DE CONTEÚDO
+           ================================================================ */}
+        <section id="junte-estrategia" className="pt-20 lg:pt-28">
+          <Reveal>
+            <div className="text-center">
+              <span className="eyebrow justify-center">04 · Método de produção</span>
+              <h2 className="display-title mt-4 text-[clamp(2.2rem,5vw,3.8rem)] text-white">
+                ESTRATÉGIA DE{" "}
+                <span className="mt-1 inline-block -skew-x-6 rounded-lg bg-brand px-4 py-1 text-[#04100f]">
+                  <span className="inline-block skew-x-6">CONTEÚDO</span>
+                </span>
+              </h2>
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#c6d6dc] sm:text-base">
+                Como transformamos a sua entrevista em visibilidade, autoridade e resultados.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-12 grid items-stretch gap-7 lg:grid-cols-[1.22fr_0.78fr]">
+            {/* Esquerda: Nossa Estratégia no Episódio (fluxo em 4 passos) */}
+            <Reveal className="flex">
+              <div className="flex w-full flex-col overflow-hidden rounded-[1.5rem] border border-brand/40 bg-gradient-to-b from-[#091c24] to-[#050c10] shadow-[0_24px_65px_-34px_rgba(46,230,214,0.45)]">
+                <div className="border-b border-brand/25 bg-brand px-6 py-3.5 text-[#04100f]">
+                  <h3 className="font-display text-xl uppercase tracking-wide sm:text-2xl">
+                    NOSSA ESTRATÉGIA NO EPISÓDIO
+                  </h3>
+                </div>
+
+                <div className="grid flex-1 grid-cols-1 gap-4 p-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-3">
+                  {STRATEGY_STEPS.map((step, idx) => {
+                    const Icon = step.icon;
+                    return (
+                      <div
+                        key={step.title}
+                        className="relative flex flex-col items-center rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-center"
+                      >
+                        {idx < STRATEGY_STEPS.length - 1 ? (
+                          <ChevronRight
+                            className="pointer-events-none absolute -right-3.5 top-1/2 hidden size-5 -translate-y-1/2 text-brand lg:block"
+                            aria-hidden="true"
+                          />
+                        ) : null}
+
+                        <span className="grid size-13 place-items-center rounded-2xl border border-brand/35 bg-brand/12 text-brand">
+                          <Icon className="size-6" />
+                        </span>
+                        <h4 className="mt-4 text-sm font-bold leading-snug text-white">
+                          {step.title}
+                        </h4>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#a8bfc7]">
+                          ({step.detail})
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Direita: Resultado da Estratégia (4 cards empilhados) */}
+            <Reveal delay={100} className="flex">
+              <div className="flex w-full flex-col gap-3">
+                <div className="flex items-center gap-2.5 rounded-full bg-brand px-5 py-2.5 text-[#04100f] shadow-[0_10px_28px_-10px_rgba(46,230,214,0.85)]">
+                  <CheckCircle2 className="size-5 shrink-0" />
+                  <h3 className="font-display text-lg uppercase tracking-wide sm:text-xl">
+                    RESULTADO DA ESTRATÉGIA
+                  </h3>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between gap-3">
+                  {STRATEGY_RESULTS.map(res => {
+                    const Icon = res.icon;
+                    return (
+                      <div
+                        key={res.label}
+                        className="flex items-center gap-3.5 rounded-2xl border border-brand/35 bg-gradient-to-r from-[#081a21] to-[#060d11] px-4 py-3.5 transition hover:border-brand/70"
+                      >
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-brand/30 bg-brand/12 text-brand">
+                          <Icon className="size-5" />
+                        </span>
+                        <p className="text-sm font-semibold leading-snug text-white">
+                          {res.label}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Faixa de conversão de Estratégia */}
+          <Reveal delay={180} className="mt-7">
+            <div className="flex flex-col items-center justify-between gap-5 rounded-3xl border border-brand/45 bg-gradient-to-r from-[#071920] via-[#0a232b] to-[#071920] px-6 py-4 text-center shadow-[0_0_45px_-20px_rgba(46,230,214,0.65)] md:flex-row md:rounded-full md:px-7 md:text-left">
+              <div className="flex flex-col items-center gap-3 sm:flex-row">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-brand/45 bg-brand/12 text-brand">
+                  <Target className="size-5" />
+                </span>
+                <p className="text-sm font-semibold leading-snug text-white sm:text-base">
+                  Tudo pensado para que a sua participação{" "}
+                  <span className="text-brand-soft">gere impacto real e resultados duradouros.</span>
+                </p>
+              </div>
+              <a
+                href={buildWhatsAppUrl(
+                  "Olá, Gilmar! Gostei muito da estratégia de conteúdo do GIBA Podcast e quero participar!",
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-extrabold text-[#04100f] shadow-[0_10px_28px_-8px_rgba(46,230,214,0.85)] transition hover:brightness-105 sm:text-sm"
+              >
+                <PlayCircle className="size-4" />
+                Participe do Giba Podcast!
+              </a>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ================================================================
+            BLOCO 6 — SÉRIE EXCLUSIVA: PROMOÇÃO DO ENTREVISTADO
            ================================================================ */}
         <section id="junte-serie" className="pt-20 lg:pt-28">
           <Reveal>
             <div className="text-center">
-              <span className="eyebrow justify-center">03 · Formato estratégico</span>
+              <span className="eyebrow justify-center">05 · Formato estratégico</span>
               <h2 className="display-title mt-4 text-[clamp(2.2rem,5vw,3.8rem)] text-white">
                 SÉRIE EXCLUSIVA
               </h2>
@@ -639,12 +891,12 @@ export function JoinUs({ content }: { content: SiteContent }) {
         </section>
 
         {/* ================================================================
-            BLOCO 5 — INVESTIMENTO NO GIBA PODCAST (Imagem 5)
+            BLOCO 7 — INVESTIMENTO NO GIBA PODCAST
            ================================================================ */}
         <section id="junte-investimento" className="pt-20 lg:pt-28">
           <Reveal>
             <div className="text-center">
-              <span className="eyebrow justify-center">04 · Participação em estúdio</span>
+              <span className="eyebrow justify-center">06 · Participação em estúdio</span>
               <h2 className="display-title mt-4 text-[clamp(2.2rem,5vw,3.8rem)] text-white">
                 INVESTIMENTO NO{" "}
                 <span className="mt-1 inline-block -skew-x-6 rounded-lg bg-brand px-4 py-1 text-[#04100f]">
@@ -785,12 +1037,12 @@ export function JoinUs({ content }: { content: SiteContent }) {
         </section>
 
         {/* ================================================================
-            BLOCO 6 — APOIADORA OU PATROCINADORA (Imagem 6)
+            BLOCO 8 — APOIADORA OU PATROCINADORA
            ================================================================ */}
         <section id="junte-planos" className="pt-20 lg:pt-28">
           <Reveal>
             <div className="text-center">
-              <span className="eyebrow justify-center">05 · Planos mensais para marcas</span>
+              <span className="eyebrow justify-center">07 · Planos mensais para marcas</span>
               <div className="mt-4 inline-flex flex-wrap items-center justify-center rounded-full border border-brand/45 bg-[#07171d] px-6 py-2.5 shadow-[0_0_40px_-16px_rgba(46,230,214,0.6)] sm:px-9">
                 <h2 className="display-title text-[clamp(1.75rem,4.4vw,3.1rem)] text-white">
                   APOIADORA <span className="text-brand">OU</span> PATROCINADORA
