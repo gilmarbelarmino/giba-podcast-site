@@ -1,36 +1,15 @@
 import { cn } from "@/lib/utils";
-import { ChevronDown, Menu, Play, Sparkles, Users, X } from "lucide-react";
+import { Menu, Play, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import type { SiteContent } from "@shared/content";
 
-type NavItem = {
-  label: string;
-  href: string;
-  children?: { label: string; href: string; description: string }[];
-};
-
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS = [
   { label: "Início", href: "/" },
   { label: "Episódios", href: "/episodios" },
   { label: "Calendário", href: "/calendario" },
   { label: "Sobre", href: "/sobre" },
-  {
-    label: "Convidados",
-    href: "/convidados",
-    children: [
-      {
-        label: "Convidados",
-        href: "/convidados",
-        description: "Histórias que já passaram pelo estúdio",
-      },
-      {
-        label: "Junte-se",
-        href: "/convidados/junte-se",
-        description: "Participe, divulgue ou patrocine sua marca",
-      },
-    ],
-  },
+  { label: "Junte-se", href: "/junte-se" },
   { label: "Contato", href: "/contato" },
   { label: "Conheça o Giba", href: "/gibaz4" },
 ];
@@ -62,13 +41,14 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
 
   const isActive = (href: string) => {
     if (href === "/contato" && location === "/patrocinio") return true;
-    if (href === "/convidados" && (location === "/convidados/junte-se" || location === "/junte-se")) {
+    if (
+      href === "/junte-se" &&
+      (location === "/convidados" || location === "/convidados/junte-se")
+    ) {
       return true;
     }
     return location === href;
   };
-
-  const isJoinActive = location === "/convidados/junte-se" || location === "/junte-se";
 
   return (
     <>
@@ -112,75 +92,6 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
             {NAV_ITEMS.map(item => {
               const active = isActive(item.href);
-
-              if (item.children) {
-                return (
-                  <div key={item.href} className="group relative">
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "relative inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.86rem] font-medium transition-colors",
-                        active
-                          ? "border border-brand/35 bg-brand/12 text-brand-soft"
-                          : "text-[#c3ced3] hover:bg-white/[0.04] hover:text-white",
-                      )}
-                    >
-                      {item.label}
-                      <ChevronDown className="size-3.5 opacity-75 transition-transform duration-200 group-hover:rotate-180" />
-                    </Link>
-
-                    {/* Submenu dropdown */}
-                    <div className="pointer-events-none absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-2 opacity-0 transition-all duration-200 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
-                      <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#071014]/95 p-1.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
-                        {item.children.map(child => {
-                          const childActive =
-                            child.href === "/convidados/junte-se"
-                              ? isJoinActive
-                              : location === child.href;
-                          const isJoinItem = child.href === "/convidados/junte-se";
-                          return (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              className={cn(
-                                "flex items-start gap-3 rounded-xl px-3 py-2.5 transition",
-                                childActive
-                                  ? "bg-brand/15 text-brand-soft"
-                                  : "text-[#d2dde2] hover:bg-white/[0.06] hover:text-white",
-                              )}
-                            >
-                              <span
-                                className={cn(
-                                  "mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border",
-                                  isJoinItem
-                                    ? "border-brand/40 bg-brand/15 text-brand"
-                                    : "border-white/12 bg-white/[0.04] text-[#9eb2b9]",
-                                )}
-                              >
-                                {isJoinItem ? (
-                                  <Sparkles className="size-4" />
-                                ) : (
-                                  <Users className="size-4" />
-                                )}
-                              </span>
-                              <span className="min-w-0">
-                                <span className="block text-sm font-semibold leading-tight">
-                                  {child.label}
-                                </span>
-                                <span className="mt-0.5 block text-[0.72rem] leading-snug text-muted-foreground">
-                                  {child.description}
-                                </span>
-                              </span>
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              }
-
               return (
                 <Link
                   key={item.href}
@@ -260,43 +171,23 @@ export function Header({ brand }: { brand: SiteContent["brand"] }) {
             {NAV_ITEMS.map((item, index) => {
               const active = isActive(item.href);
               return (
-                <div key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={active && !isJoinActive ? "page" : undefined}
-                    className={cn(
-                      "flex items-baseline gap-4 rounded-xl px-3 py-2.5 font-display text-2xl uppercase tracking-wide transition",
-                      active && !(item.children && isJoinActive)
-                        ? "bg-brand/12 text-brand"
-                        : "text-white/90 hover:bg-white/5 hover:text-brand",
-                    )}
-                  >
-                    <span className="font-sans text-[0.65rem] font-semibold tracking-[0.2em] text-brand/70">
-                      0{index + 1}
-                    </span>
-                    {item.label}
-                  </Link>
-
-                  {item.children ? (
-                    <div className="mb-1 ml-9 mt-0.5 flex flex-col gap-1 border-l border-brand/25 pl-3">
-                      <Link
-                        href="/convidados/junte-se"
-                        onClick={() => setOpen(false)}
-                        aria-current={isJoinActive ? "page" : undefined}
-                        className={cn(
-                          "inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold uppercase tracking-[0.14em] transition",
-                          isJoinActive
-                            ? "bg-brand text-[#04100f]"
-                            : "bg-brand/10 text-brand-soft hover:bg-brand/20",
-                        )}
-                      >
-                        <Sparkles className="size-3.5" />
-                        Junte-se
-                      </Link>
-                    </div>
-                  ) : null}
-                </div>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "flex items-baseline gap-4 rounded-xl px-3 py-3 font-display text-2xl uppercase tracking-wide transition",
+                    active
+                      ? "bg-brand/12 text-brand"
+                      : "text-white/90 hover:bg-white/5 hover:text-brand",
+                  )}
+                >
+                  <span className="font-sans text-[0.65rem] font-semibold tracking-[0.2em] text-brand/70">
+                    0{index + 1}
+                  </span>
+                  {item.label}
+                </Link>
               );
             })}
           </nav>

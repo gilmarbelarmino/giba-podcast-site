@@ -299,8 +299,6 @@ export function JoinUs({ content }: { content: SiteContent }) {
       <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[560px] w-[960px] -translate-x-1/2 rounded-full bg-brand/8 blur-[150px]" />
 
       <div className="container-x">
-        <GuestsSubNav active="junte-se" />
-
         {/* ================================================================
             BLOCO 1 — CAPA / APRESENTAÇÃO (Imagem 1)
            ================================================================ */}

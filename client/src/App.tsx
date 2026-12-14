@@ -18,9 +18,9 @@ function Router() {
       <Route path={"/episodios"}>{() => <Home section="episodios" />}</Route>
       <Route path={"/calendario"}>{() => <Home section="calendario" />}</Route>
       <Route path={"/sobre"}>{() => <Home section="sobre" />}</Route>
-      <Route path={"/convidados"}>{() => <Home section="convidados" />}</Route>
-      <Route path={"/convidados/junte-se"}>{() => <Home section="junte-se" />}</Route>
       <Route path={"/junte-se"}>{() => <Home section="junte-se" />}</Route>
+      <Route path={"/convidados/junte-se"}>{() => <Home section="junte-se" />}</Route>
+      <Route path={"/convidados"}>{() => <Home section="junte-se" />}</Route>
       <Route path={"/contato"}>{() => <Home section="contato" />}</Route>
       <Route path={"/patrocinio"}>{() => <Home section="contato" />}</Route>
       <Route path={"/gibaz4"} component={Gibaz4} />
