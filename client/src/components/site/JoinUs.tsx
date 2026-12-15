@@ -91,7 +91,7 @@ const DEFAULT_SOCIAL_URLS: Record<"Instagram" | "YouTube" | "TikTok" | "Spotify"
   Instagram: "https://www.instagram.com/gibapodcast/",
   YouTube: "https://www.youtube.com/@gibapodcast",
   TikTok: "https://www.tiktok.com/@gibaaz4",
-  Spotify: "https://open.spotify.com/search/Giba%20Podcast",
+  Spotify: "https://open.spotify.com/show/6HUyKY9XyqDy8qrh77NIuh",
 };
 
 function resolveSocialUrl(

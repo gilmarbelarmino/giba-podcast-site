@@ -391,7 +391,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       "A produção CETUSG cuida de gravação, edição, distribuição e cortes que levam cada episódio para além do YouTube.",
   },
   stats: [
-    { id: "inscritos", value: "1,11 mi", label: "inscritos no canal" },
+    { id: "inscritos", value: "9.854", label: "inscritos no canal" },
     { id: "videos", value: "10", label: "vídeos publicados" },
     { id: "temas", value: "3", label: "pilares editoriais" },
     { id: "estudio", value: "100%", label: "histórias reais" },
@@ -490,7 +490,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     { id: "instagram", platform: "Instagram", url: "https://www.instagram.com/gibapodcast/" },
     { id: "youtube", platform: "YouTube", url: "https://www.youtube.com/@gibapodcast" },
     { id: "tiktok", platform: "TikTok", url: "https://www.tiktok.com/@gibaaz4" },
-    { id: "spotify", platform: "Spotify", url: "https://open.spotify.com/search/Giba%20Podcast" },
+    { id: "spotify", platform: "Spotify", url: "https://open.spotify.com/show/6HUyKY9XyqDy8qrh77NIuh" },
   ],
   footer: {
     tagline: "Histórias que inspiram, conexões que geram oportunidades.",

@@ -18,7 +18,7 @@ function useInView<T extends HTMLElement>() {
           observer.disconnect();
         }
       },
-      { threshold: 0.4 },
+      { threshold: 0.15 },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -27,30 +27,38 @@ function useInView<T extends HTMLElement>() {
   return { ref, inView };
 }
 
+function parseStatValue(value: string) {
+  const match = value.match(/^(\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?)(.*)$/);
+  if (!match) return { valid: false, target: 0, decimals: 0, suffix: "" };
+  const rawNum = match[1];
+  const suffix = match[2] ?? "";
+  const decimals = rawNum.includes(",") ? rawNum.split(",")[1].length : 0;
+  const normalized = rawNum.replace(/\./g, "").replace(",", ".");
+  const target = Number(normalized);
+  return { valid: Number.isFinite(target), target, decimals, suffix };
+}
+
 function Counter({ value }: { value: string }) {
-  const match = value.match(/^(\d+(?:[.,]\d+)?)(.*)$/);
-  const target = match ? Number(match[1].replace(",", ".")) : 0;
-  const suffix = match?.[2] ?? "";
-  const decimals = match?.[1].split(",")[1]?.length ?? 0;
+  const { valid, target, decimals, suffix } = parseStatValue(value);
   const { ref, inView } = useInView<HTMLSpanElement>();
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!inView || !match) return;
+    if (!inView || !valid) return;
     let frame = 0;
-    const duration = 1400;
+    const duration = 1200;
     const start = performance.now();
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCurrent(target * eased);
+      setCurrent(progress >= 1 ? target : target * eased);
       if (progress < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [inView, target, match]);
+  }, [inView, target, valid]);
 
-  if (!match) return <span ref={ref}>{value}</span>;
+  if (!valid) return <span ref={ref}>{value}</span>;
 
   const formatted = current
     .toFixed(decimals)
